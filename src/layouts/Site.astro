@@ -1,0 +1,40 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  section?: string;
+}
+const { title, section } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const links = [
+  { path: 'our-work/', label: 'Our work' },
+  { path: 'about/', label: 'About' },
+  { path: 'get-involved/', label: 'Get involved' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title ? title + ' | Ukupela Foundation' : 'Ukupela Foundation'}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead frame">
+      <a class="wordmark" href={base}><span aria-hidden="true"></span>Ukupela Foundation</a>
+      <nav aria-label="Main navigation">
+        {links.map(({ path, label }) => (
+          <a href={base + path} aria-current={section === path ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="footer frame">
+      <a class="wordmark" href={base}>Ukupela Foundation</a>
+      <a href="https://ukupela-foundation.org/">Visit the current foundation website <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

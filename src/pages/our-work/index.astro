@@ -1,0 +1,28 @@
+---
+import Site from '../../layouts/Site.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const entries = [
+  { path: 'https://ukupela-foundation.org/', title: 'See the foundation’s work', image: 'planning', arrow: '↗' },
+  { path: base + 'about/', title: 'About the foundation', image: 'courtyard', arrow: '→' },
+  { path: base + 'get-involved/', title: 'Get involved', image: 'table', arrow: '→' },
+];
+---
+<Site title="Our work" section="our-work/">
+  <section class="project-index frame">
+    <aside><a href={base}>← Home</a></aside>
+    <div>
+      <h1>Our work</h1>
+      <p>Visit the foundation’s current site for project information while this site is in development.</p>
+      <ul class="project-list">
+        {entries.map(({ path, title, image, arrow }) => (
+          <li><a href={path}>
+            <img src={base + 'gallery/' + image + '.webp'} alt="" width="600" height="420" />
+            <strong>{title}</strong>
+            <span aria-hidden="true">{arrow}</span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Site>

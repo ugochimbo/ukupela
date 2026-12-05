@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  --paper: #f5ebdc;
+  --ink: #2d261d;
+  --clay: #953d29;
+  --olive: #293a28;
+  --rule: #a4947e;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { color: inherit; text-underline-offset: .24em; }
+a:focus-visible { outline: 3px solid var(--clay); outline-offset: 5px; }
+.frame { width: min(94%, 96rem); margin-inline: auto; }
+.skip { position: absolute; z-index: 1; top: .5rem; left: .5rem; padding: .6rem; background: var(--paper); transform: translateY(-180%); }
+.skip:focus { transform: none; }
+
+.masthead, .footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-block: 1.5rem;
+}
+
+.masthead { border-bottom: 1px solid var(--rule); }
+.wordmark { display: inline-flex; align-items: center; gap: .65rem; font-size: clamp(1.05rem, 2vw, 1.45rem); font-weight: 780; letter-spacing: -.04em; text-decoration: none; }
+.wordmark span { width: 2rem; height: 1rem; border-radius: 2rem 2rem 0 0; background: var(--clay); }
+nav { display: flex; gap: .5rem clamp(1rem, 3vw, 3rem); flex-wrap: wrap; }
+nav a { font-weight: 600; text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--clay); }
+
+.wall {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+}
+
+h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 7rem); font-weight: 790; line-height: .96; letter-spacing: -.08em; }
+.wall h1 { font-size: clamp(2.2rem, 5vw, 6rem); }
+.wall-intro p { margin: 0 0 1.5rem; max-width: 24ch; font-size: clamp(1.08rem, 1.5vw, 1.5rem); line-height: 1.45; }
+.wall-intro p::before { content: ''; display: block; width: 3.75rem; height: .3rem; background: var(--clay); margin-block: 1.5rem 1.1rem; }
+.text-link { color: var(--clay); font-weight: 720; }
+.text-link span { margin-inline-start: .25em; }
+
+.gallery { display: grid; grid-template-columns: 1fr 1.12fr; gap: .9rem; }
+figure { margin: 0; position: relative; }
+.gallery figure:nth-child(even) { transform: translateY(1.4rem); }
+img { display: block; width: 100%; height: auto; object-fit: cover; background: #d7c6ae; }
+.gallery img { aspect-ratio: 1.42; }
+.gallery figcaption { position: absolute; inset: auto auto .6rem .6rem; max-width: calc(100% - 1.2rem); background: var(--paper); padding: .3rem .6rem; font-size: .85rem; }
+
+.project-index { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 5fr); padding-block: 3rem; gap: clamp(1rem, 3vw, 3rem); color: var(--olive); }
+.project-index aside { border-right: 1px solid currentColor; padding-inline-end: 1rem; }
+.project-index p, .simple-page p { max-width: 58ch; line-height: 1.55; }
+.project-list { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 2px solid currentColor; }
+.project-list li { border-bottom: 1px solid currentColor; }
+.project-list a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; gap: clamp(.7rem, 2vw, 2rem); padding-block: .8rem; text-decoration: none; }
+.project-list a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.project-list img { aspect-ratio: 2.45; }
+.project-list strong { font-size: clamp(1.1rem, 3vw, 3rem); letter-spacing: -.04em; line-height: 1.03; }
+.project-list span { font-size: clamp(1.25rem, 3vw, 2.5rem); }
+.simple-page { padding-block: clamp(3rem, 10vw, 8rem); }
+.simple-page p { font-size: 1.2rem; margin-block: 2rem; }
+.footer { border-top: 1px solid var(--rule); font-size: .9rem; }
+
+@media (max-width: 780px) {
+  .wall { grid-template-columns: 1fr; }
+  .wall h1 { font-size: clamp(2.8rem, 10vw, 5rem); }
+  .project-index { grid-template-columns: 1fr; }
+  .project-index aside { border: 0; }
+}
+
+@media (max-width: 420px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery figure:nth-child(even) { transform: none; }
+}
