@@ -2,10 +2,23 @@
 import Site from '../../layouts/Site.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
-const entries = [
-  { path: 'https://ukupela-foundation.org/', title: 'See the foundation’s work', image: 'planning', arrow: '↗' },
-  { path: base + 'about/', title: 'About the foundation', image: 'courtyard', arrow: '→' },
-  { path: base + 'get-involved/', title: 'Get involved', image: 'table', arrow: '→' },
+const legacy = 'https://ukupela-foundation.org/';
+const projects = [
+  {
+    path: 'nazarene-community-school/',
+    title: 'Nazarene Community School',
+    summary: 'Chibombo District. A solar-powered water supply was completed in 2024, followed by the first classroom block in August 2025. The foundation worked with the school community and local partners.',
+  },
+  {
+    path: 'kafwadropincentre/',
+    title: 'Kafwa Drop-In Centre',
+    summary: 'A school founded by Rosemary Mumba that offers education to children, including children with additional learning needs. Ukupela began supporting the centre in 2018.',
+  },
+  {
+    path: 'hopeschool/',
+    title: 'Hope School',
+    summary: 'In 2017, the Ukupela team visited Hope School in Lusaka’s Chipata compound and contributed teaching books and clothing.',
+  },
 ];
 ---
 <Site title="Our work" section="our-work/">
@@ -13,16 +26,17 @@ const entries = [
     <aside><a href={base}>← Home</a></aside>
     <div>
       <h1>Our work</h1>
-      <p>Visit the foundation’s current site for project information while this site is in development.</p>
+      <p>Selected projects from our work with schools and community partners in Zambia.</p>
       <ul class="project-list">
-        {entries.map(({ path, title, image, arrow }) => (
-          <li><a href={path}>
-            <img src={base + 'gallery/' + image + '.webp'} alt="" width="600" height="420" />
+        {projects.map(({ path, title, summary }) => (
+          <li><a href={legacy + path}>
             <strong>{title}</strong>
-            <span aria-hidden="true">{arrow}</span>
+            <p>{summary}</p>
+            <span aria-hidden="true">↗</span>
           </a></li>
         ))}
       </ul>
+      <p><a class="text-link" href={legacy + 'projects/'}>More from the project archive <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 </Site>
