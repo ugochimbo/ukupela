@@ -1,26 +1,66 @@
 ---
 import Site from '../layouts/Site.astro';
+import ProjectImage from '../components/ProjectImage.astro';
+import { base, projects } from '../data/site';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
-const photos = [
-  { file: 'nazarene-classroom', caption: 'The new classroom at Nazarene Community School', width: 1024, height: 525 },
-  { file: 'nazarene-site', caption: 'The Nazarene school site during construction', width: 1024, height: 683 },
-];
+const [school, hospital] = projects;
+const mission = 'We work with local partners in Zambia to expand children’s access to education, healthcare and social support.';
 ---
-<Site>
-  <section class="wall frame" aria-labelledby="home-title">
-    <div class="wall-intro">
-      <h1 id="home-title">Ukupela<br />Foundation</h1>
-      <p>We work with local partners in Zambia to expand children’s access to education, healthcare, and social support.</p>
-      <a class="text-link" href={base + 'our-work/'}>Explore our work <span aria-hidden="true">→</span></a>
+<Site description={mission}>
+  <section class="hero wrap" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Ukupela Foundation e.V.</p>
+      <h1 id="home-title">Working together<br />for children<br /><em>in Zambia.</em></h1>
+      <p class="lede">{mission}</p>
+      <div class="actions">
+        <a class="button" href={base + 'our-work/'}>Explore our work <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={base + 'get-involved/'}>Get involved</a>
+      </div>
     </div>
-    <div class="gallery">
-      {photos.map(({ file, caption, width, height }) => (
-        <figure>
-          <img src={base + 'gallery/' + file + '.webp'} alt="" width={width} height={height} />
-          <figcaption>{caption}</figcaption>
-        </figure>
+    <div class="hero-gallery">
+      <figure class="hero-main">
+        {school.image && <ProjectImage image={school.image} eager />}
+        <figcaption>Nazarene Community School <span>Chibombo District, Zambia</span></figcaption>
+      </figure>
+      <figure class="hero-detail">
+        <img src={base + 'gallery/nazarene-site.webp'} alt="Community members gathered at the school construction site" width="1024" height="683" decoding="async" />
+        <figcaption>Early work on the school site</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="focus-band" aria-labelledby="focus-title">
+    <div class="wrap focus-layout">
+      <h2 id="focus-title">Where we work<br />with local partners</h2>
+      <dl>
+        <div><dt>Education</dt><dd>Classrooms, learning materials and safe water.</dd></div>
+        <div><dt>Healthcare</dt><dd>Practical improvements to spaces where children receive care.</dd></div>
+        <div><dt>Social support</dt><dd>Working with organisations that support children and young people.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="stories-title">
+    <div class="section-head">
+      <h2 id="stories-title">From the projects</h2>
+      <a class="text-link" href={base + 'our-work/'}>See all projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="story-grid">
+      {[school, hospital].map((project) => (
+        <article class="story-card">
+          {project.image && <ProjectImage image={project.image} />}
+          <div class="story-copy">
+            <p class="eyebrow">{project.area}</p>
+            <h3><a href={base + 'our-work/' + project.slug + '/'}>{project.title} <span aria-hidden="true">↗</span></a></h3>
+            <p>{project.summary}</p>
+          </div>
+        </article>
       ))}
     </div>
+  </section>
+
+  <section class="participate wrap" aria-labelledby="participate-title">
+    <div><h2 id="participate-title">Work with us</h2><p>Become a member, volunteer in Germany or Zambia, or propose a project.</p></div>
+    <a class="button" href={base + 'get-involved/'}>Ways to get involved <span aria-hidden="true">→</span></a>
   </section>
 </Site>

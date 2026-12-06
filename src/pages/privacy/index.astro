@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import { base, email } from '../../data/site';
+
+const description = 'How the Ukupela Foundation development site handles information.';
+---
+<Site title="Privacy" description={description}>
+  <PageHeading title="Privacy" description={description} />
+  <article class="wrap section prose">
+    <h2>Browsing this website</h2>
+    <p>This site has no visitor accounts, analytics scripts, advertising cookies or payment forms. The hosting provider may process technical information such as your IP address and the requested page to serve and protect the site.</p>
+    <h2>Email and donations</h2>
+    <p>If you email us, Ukupela Foundation e.V. uses the information you send to respond to your enquiry. If you choose to donate through PayPal, PayPal processes your payment on its site under its own privacy terms.</p>
+    <h2>Questions about your data</h2>
+    <p>Contact <a href={'mailto:' + email}>{email}</a> with privacy questions or requests about your personal information. Our association’s address and representative are listed in the <a href={base + 'impressum/'}>legal notice</a>.</p>
+  </article>
+</Site>

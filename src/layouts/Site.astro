@@ -1,40 +1,57 @@
 ---
 import '../styles/site.css';
+import { base, email, navigation } from '../data/site';
+import Wordmark from '../components/Wordmark.astro';
 
 interface Props {
   title?: string;
+  description: string;
   section?: string;
 }
-const { title, section } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
-const links = [
-  { path: 'our-work/', label: 'Our work' },
-  { path: 'about/', label: 'About' },
-  { path: 'get-involved/', label: 'Get involved' },
-];
+const { title, description, section } = Astro.props;
+const pageTitle = title ? title + ' | Ukupela Foundation' : 'Ukupela Foundation | Working together in Zambia';
+const isDevelopment = Astro.site?.hostname !== 'ukupela-foundation.org';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>{title ? title + ' | Ukupela Foundation' : 'Ukupela Foundation'}</title>
+    <meta name="description" content={description} />
+    {isDevelopment && <meta name="robots" content="noindex" />}
+    <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="masthead frame">
-      <a class="wordmark" href={base}><span aria-hidden="true"></span>Ukupela Foundation</a>
+    <header class="masthead wrap">
+      <Wordmark />
       <nav aria-label="Main navigation">
-        {links.map(({ path, label }) => (
-          <a href={base + path} aria-current={section === path ? 'page' : undefined}>{label}</a>
+        {navigation.map(({ path, label }) => (
+          <a class:list={[path === 'donate/' && 'button button-small', section === path && 'active']} href={base + path} aria-current={Astro.url.pathname === base + path ? 'page' : undefined}>{label}</a>
         ))}
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer class="footer frame">
-      <a class="wordmark" href={base}>Ukupela Foundation</a>
-      <a href="https://ukupela-foundation.org/">Visit the current foundation website <span aria-hidden="true">↗</span></a>
+    <footer class="footer">
+      <div class="wrap footer-main">
+        <div>
+          <Wordmark />
+          <p>Ukupela Foundation e.V.<br />Sankt Augustin, Germany</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>{navigation.slice(0, 3).map(({ path, label }) => <li><a href={base + path}>{label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>Get in touch</h2>
+          <ul><li><a href={base + 'contact/'}>Contact us</a></li><li><a href={'mailto:' + email}>{email}</a></li></ul>
+        </div>
+      </div>
+      <div class="wrap footer-legal">
+        <span>© {new Date().getUTCFullYear()} Ukupela Foundation e.V.</span>
+        <a href={base + 'impressum/'}>Legal notice</a>
+        <a href={base + 'privacy/'}>Privacy</a>
+      </div>
     </footer>
   </body>
 </html>

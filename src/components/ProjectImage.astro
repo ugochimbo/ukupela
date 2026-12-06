@@ -1,0 +1,7 @@
+---
+import { base, type Project } from '../data/site';
+
+interface Props { image: NonNullable<Project['image']>; eager?: boolean; }
+const { image, eager = false } = Astro.props;
+---
+<img src={base + 'gallery/' + image.file} alt={image.alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
