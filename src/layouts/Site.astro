@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import { base, email, navigation } from '../data/site';
+import Header from '../components/Header.astro';
 import Wordmark from '../components/Wordmark.astro';
 
 interface Props {
@@ -23,14 +24,7 @@ const isDevelopment = Astro.site?.hostname !== 'ukupela-foundation.org';
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="masthead wrap">
-      <Wordmark />
-      <nav aria-label="Main navigation">
-        {navigation.map(({ path, label }) => (
-          <a class:list={[path === 'donate/' && 'button button-small', section === path && 'active']} href={base + path} aria-current={Astro.url.pathname === base + path ? 'page' : undefined}>{label}</a>
-        ))}
-      </nav>
-    </header>
+    <Header section={section} />
     <main id="main"><slot /></main>
     <footer class="footer">
       <div class="wrap footer-main">
