@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { nazareneRoadmap, statusLabels } from '../data/nazarene-roadmap';
 
 const icons = {
@@ -22,25 +23,49 @@ const icons = {
   </ul>
 
   <ol class="timeline" aria-label="Project timeline from 2024 to 2027" role="list">
-    {nazareneRoadmap.map(({ year, title, milestones }) => (
-      <li class:list={['phase', year === 2027 && 'featured']}>
+    {nazareneRoadmap.map(({ year, title, milestones, target }) => (
+      <li class:list={['phase', target && 'featured']}>
         <header class="phase-heading">
           <h3><span class="year">{year}</span>{' '}{title}</h3>
-          {year === 2027 && <p>Anticipated completion</p>}
+          {target && <p>{target}</p>}
         </header>
         <ol class="milestones" role="list">
-          {milestones.map(({ title, status, icon, label, tasks }) => (
-            <li class="milestone">
-              <div class="milestone-meta">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d={icons[icon]} />
-                </svg>
-                <span class="milestone-status"><span class:list={['status-mark', status]} aria-hidden="true"></span>{statusLabels[status]}</span>
-              </div>
-              <h4>{label && <span class="quarter">{label}</span>}{' '}{title}</h4>
-              <ul>{tasks.map((task) => <li>{task}</li>)}</ul>
-            </li>
-          ))}
+          {milestones.map(({ title, status, icon, quarter, id, description, tasks, photo, secondaryPhoto, photoLayout }) => {
+            const photos = [photo, secondaryPhoto].filter((item) => item !== undefined);
+            return (
+              <li class:list={['milestone', photos.length && 'has-photo']}>
+                <div class="milestone-copy">
+                  <div class="milestone-meta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={icons[icon]} />
+                    </svg>
+                    <span class="milestone-status"><span class:list={['status-mark', status]} aria-hidden="true"></span>{statusLabels[status]}</span>
+                  </div>
+                  <h4>{id && <span class="quarter">{quarter ? quarter + ' | ' : ''}{id}</span>}{' '}{title}</h4>
+                  {description?.map((paragraph) => <p>{paragraph}</p>)}
+                  {tasks && <ul>{tasks.map((task) => <li>{task}</li>)}</ul>}
+                </div>
+                {photos.length > 0 && (
+                  <div class:list={['milestone-photos', photos.length === 2 && photoLayout]}>
+                    {photos.map(({ src, alt, caption }) => (
+                      <figure>
+                        <Image
+                          src={src}
+                          alt={alt}
+                          format="webp"
+                          widths={[320, 640, 960, 1280, src.width].filter((width, index, list) => width <= src.width && list.indexOf(width) === index)}
+                          sizes={photos.length === 2 && photoLayout === 'pair' ? '(max-width: 560px) 85vw, (max-width: 840px) 42vw, 26vw' : '(max-width: 840px) 85vw, 53vw'}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <figcaption>{caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </li>
     ))}
@@ -74,41 +99,73 @@ const icons = {
   .status-mark.in-progress { color: var(--clay); }
   .status-mark.in-progress::after { content: ''; width: .4rem; height: .4rem; background: currentColor; border-radius: 50%; }
   .status-mark.upcoming { color: var(--muted); }
-  .timeline { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); gap: clamp(.85rem, 2vw, 1.5rem); margin: 0; }
-  .timeline::before { content: ''; position: absolute; inset: .45rem 0 auto; border-top: 1px solid var(--rule); }
-  .phase { position: relative; min-width: 0; padding-top: 1.5rem; }
-  .phase::before { content: ''; position: absolute; top: .1rem; left: 0; width: .75rem; height: .75rem; border-radius: 50%; background: var(--olive); box-shadow: 0 0 0 .25rem var(--paper); }
+  .timeline { position: relative; margin: 0; padding-left: clamp(1.35rem, 3.5vw, 3rem); }
+  .timeline::before { content: ''; position: absolute; inset: .7rem auto .5rem .4rem; border-left: 1px solid var(--rule); }
+  .phase { position: relative; min-width: 0; padding-bottom: clamp(2.4rem, 6vw, 5rem); }
+  .phase:last-child { padding-bottom: 0; }
+  .phase::before {
+    content: '';
+    position: absolute;
+    top: .65rem;
+    left: calc(.4rem - clamp(1.35rem, 3.5vw, 3rem));
+    width: .75rem;
+    height: .75rem;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--olive);
+    box-shadow: 0 0 0 .25rem var(--paper);
+  }
+
   .featured::before { background: var(--paper); border: 2px solid var(--clay); }
-  .phase-heading { min-height: 7.4rem; }
-  .phase-heading h3 { font: 700 1rem/1.3 system-ui, sans-serif; }
-  .year { display: block; margin-bottom: .35rem; font: 400 clamp(2.6rem, 5vw, 4.1rem)/1 Georgia, serif; letter-spacing: -.06em; color: var(--olive); }
+  .phase-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .55rem 1rem; padding-bottom: .85rem; border-bottom: 1px solid var(--rule); }
+  .phase-heading h3 { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .85rem; row-gap: .25rem; font: 700 clamp(1rem, 2vw, 1.35rem)/1.3 system-ui, sans-serif; }
+  .year { font: 400 clamp(2.5rem, 5vw, 3.8rem)/1 var(--serif); letter-spacing: -.06em; color: var(--olive); }
   .featured .year { color: var(--clay); }
-  .phase-heading p { margin-top: .3rem; color: var(--muted); font-size: .78rem; }
-  .milestones { display: grid; gap: .65rem; margin: .75rem 0 0; }
-  .milestone { background: var(--soft); border: 1px solid var(--rule); border-radius: .6rem; padding: clamp(.75rem, 1.5vw, 1.15rem); }
-  .featured .milestone { background: #fffaf0; border-left: 3px solid var(--clay); }
-  .milestone-meta { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .45rem; color: var(--olive); }
-  .milestone-meta svg { width: 1.4rem; height: 1.4rem; }
-  h4 { font-size: 1rem; line-height: 1.3; margin: .65rem 0 .45rem; }
-  .quarter { display: block; color: var(--clay); margin-bottom: .25rem; font-size: .78rem; letter-spacing: .06em; }
-  .milestone ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .88rem; }
+  .phase-heading p { color: var(--clay); font-size: .85rem; font-weight: 700; }
+  .milestones { display: grid; gap: clamp(1.05rem, 3vw, 2rem); margin: clamp(1rem, 3vw, 1.7rem) 0 0; }
+  .milestone { min-width: 0; }
+  .milestone-copy { max-width: 60ch; }
+  .milestone-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; color: var(--olive); }
+  .milestone-meta svg { width: 1.35rem; height: 1.35rem; flex: none; }
+  h4 { font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 2.45rem); font-weight: 400; line-height: 1.08; margin: .75rem 0 .65rem; }
+  .quarter { display: block; color: var(--clay); margin-bottom: .38rem; font: 700 .82rem/1.3 system-ui, sans-serif; letter-spacing: .045em; }
+  .milestone p, .milestone ul { color: var(--muted); font-size: .97rem; }
+  .milestone p + p { margin-top: .65rem; }
+  .milestone ul { margin: .5rem 0 0; padding-left: 1.15rem; }
   .milestone ul li + li { margin-top: .3rem; }
 
-  @media (max-width: 900px) {
-    .timeline { grid-template-columns: 1fr; gap: 1.45rem; padding-left: 1.4rem; }
-    .timeline::before { inset: .45rem auto .5rem .35rem; border-top: 0; border-left: 1px solid var(--rule); }
-    .phase { padding-top: 0; }
-    .phase::before { top: .45rem; left: -1.4rem; }
-    .phase-heading { min-height: 0; }
+  .has-photo { display: grid; align-items: start; gap: 1.15rem clamp(1.5rem, 4vw, 3.5rem); }
+  .milestone-photos { display: grid; gap: .9rem; min-width: 0; }
+  .milestone-photos figure { min-width: 0; }
+  .milestone-photos img { width: 100%; height: auto; border-radius: .4rem; }
+  .milestone-photos figcaption { margin-top: .4rem; color: var(--muted); font-size: .8rem; }
+  .milestone-photos.feature figure:nth-child(2) { width: min(68%, 21rem); justify-self: end; }
+  .featured .milestones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .featured .milestone { padding: clamp(.85rem, 2vw, 1.25rem); background: var(--soft); border-top: 2px solid var(--clay); border-radius: .2rem .2rem .5rem .5rem; }
+  .featured h4 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+
+  @media (min-width: 561px) {
+    .milestone-photos.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  }
+
+  @media (min-width: 841px) {
+    .has-photo { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .phase:nth-child(even) .has-photo { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .phase:nth-child(even) .milestone-photos { grid-column: 1; grid-row: 1; }
+    .phase:nth-child(even) .milestone-copy { grid-column: 2; grid-row: 1; }
+  }
+
+  @media (max-width: 760px) {
+    .featured .milestones { grid-template-columns: 1fr; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .phase.in-view { animation: roadmap-enter .45s ease-out both; }
-    .milestone { transition: border-color .2s ease, box-shadow .2s ease; }
-    @keyframes roadmap-enter { from { opacity: .8; transform: translateY(.4rem); } }
+    .phase.in-view > .milestones { animation: roadmap-enter .45s ease-out both; }
+    .featured .milestone { transition: box-shadow .2s ease; }
+    @keyframes roadmap-enter { from { opacity: .85; transform: translateY(.45rem); } }
   }
 
   @media (hover: hover) {
-    .milestone:hover { border-color: var(--clay); box-shadow: 0 4px 12px #3f2a1614; }
+    .featured .milestone:hover { box-shadow: 0 4px 12px #3f2a161a; }
   }
 </style>
