@@ -28,7 +28,6 @@ interface Milestone {
   tasks?: string[];
   photo?: Photo;
   secondaryPhoto?: Photo;
-  photoLayout?: 'pair' | 'below-copy';
 }
 
 interface Phase {
@@ -69,7 +68,6 @@ export const nazareneRoadmap: Phase[] = [
       description: ['Ukupela established a fully independent, solar-powered water supply, providing the school with its own water infrastructure.'],
       photo: { src: tower, alt: 'A green water tank on a raised steel tower', caption: 'The school’s water tower.' },
       secondaryPhoto: { src: solar, alt: 'Solar panels beside the school’s water pumping equipment', caption: 'The solar-powered water pumping system.' },
-      photoLayout: 'pair',
     }],
   },
   {
@@ -94,7 +92,6 @@ export const nazareneRoadmap: Phase[] = [
       description: ['New sanitation facilities were built to improve hygiene and support a healthier school environment.'],
       photo: { src: sanitationBlockwork, alt: 'A worker builds block walls inside the new sanitation facilities', caption: 'Blockwork for the new sanitation facilities, 2026.' },
       secondaryPhoto: { src: sanitation, alt: 'Workers install a blue roof on the sanitation building', caption: 'Construction of the new sanitation facilities, 2026.' },
-      photoLayout: 'below-copy',
     }],
   },
   {
@@ -111,7 +108,6 @@ export const nazareneRoadmap: Phase[] = [
       ],
       photo: { src: outdoor, alt: 'Caroline sits at a desk beside the blackboard in the outdoor classroom', caption: 'Caroline visiting the Grade 7 outdoor classroom.' },
       secondaryPhoto: { src: visit, alt: 'Three people beside the Zambian flag and water tower at the school site', caption: 'Caroline, Mr Ricky Nkonde and Ngosa, Ukupela’s volunteer in Zambia, during the 2026 project visit.' },
-      photoLayout: 'pair',
     }],
   },
   {

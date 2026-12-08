@@ -30,10 +30,11 @@ const icons = {
           {target && <p>{target}</p>}
         </header>
         <ol class="milestones" role="list">
-          {milestones.map(({ title, status, icon, quarter, id, description, tasks, photo, secondaryPhoto, photoLayout }) => {
+          {milestones.map(({ title, status, icon, quarter, id, description, tasks, photo, secondaryPhoto }) => {
             const photos = [photo, secondaryPhoto].filter((item) => item !== undefined);
+            const paired = photos.length === 2;
             return (
-              <li class:list={['milestone', photos.length && 'has-photo', photos.length === 2 && photoLayout === 'below-copy' && 'has-photo-below-copy']}>
+              <li class:list={['milestone', photos.length && 'has-photo', paired && 'has-photo-pair']}>
                 <div class="milestone-copy">
                   <div class="milestone-meta">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -46,7 +47,7 @@ const icons = {
                   {tasks && <ul>{tasks.map((task) => <li>{task}</li>)}</ul>}
                 </div>
                 {photos.length > 0 && (
-                  <div class:list={['milestone-photos', photos.length === 2 && photoLayout]}>
+                  <div class="milestone-photos" style={paired ? { '--photo-ratio': photos[0].src.width + ' / ' + photos[0].src.height } : undefined}>
                     {photos.map(({ src, alt, caption }) => (
                       <figure>
                         <Image
@@ -54,7 +55,7 @@ const icons = {
                           alt={alt}
                           format="webp"
                           widths={[320, 640, 960, 1280, src.width].filter((width, index, list) => width <= src.width && list.indexOf(width) === index)}
-                          sizes={photos.length === 2 && photoLayout === 'pair' ? '(max-width: 560px) 85vw, (max-width: 840px) 42vw, 26vw' : '(max-width: 840px) 85vw, 53vw'}
+                          sizes={paired ? '(max-width: 840px) 85vw, min(43vw, 29rem)' : '(max-width: 840px) 85vw, 53vw'}
                           loading="lazy"
                           decoding="async"
                         />
@@ -143,38 +144,31 @@ const icons = {
   .featured .milestone { padding: clamp(.85rem, 2vw, 1.25rem); background: var(--soft); border-top: 2px solid var(--clay); border-radius: .2rem .2rem .5rem .5rem; }
   .featured h4 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
 
-  @media (min-width: 561px) {
-    .milestone-photos.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  }
-
   @media (min-width: 841px) {
     .has-photo { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-    .phase:nth-child(even) .has-photo { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-    .phase:nth-child(even) .milestone-photos { grid-column: 1; grid-row: 1; }
-    .phase:nth-child(even) .milestone-copy { grid-column: 2; grid-row: 1; }
 
-    .phase .has-photo.has-photo-below-copy {
+    .has-photo-pair {
       max-width: 61.5rem;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: auto auto auto;
       row-gap: 0;
       align-items: stretch;
     }
-    .has-photo.has-photo-below-copy .milestone-copy {
+    .has-photo-pair .milestone-copy {
       grid-column: 1;
       grid-row: 1;
       padding-bottom: 1rem;
     }
-    .has-photo-below-copy .milestone-photos { display: contents; }
-    .has-photo-below-copy figure {
+    .has-photo-pair .milestone-photos { display: contents; }
+    .has-photo-pair figure {
       display: grid;
       grid-template-rows: subgrid;
     }
-    .has-photo-below-copy figure:first-child { grid-column: 1; grid-row: 2 / 4; }
-    .has-photo-below-copy figure:nth-child(2) { grid-column: 2; grid-row: 1 / 4; }
-    .has-photo-below-copy figure:nth-child(2) img { grid-row: 1 / 3; }
-    .has-photo-below-copy img { align-self: end; }
-    .has-photo-below-copy figcaption { align-self: start; }
+    .has-photo-pair figure:first-child { grid-column: 1; grid-row: 2 / 4; }
+    .has-photo-pair figure:nth-child(2) { grid-column: 2; grid-row: 1 / 4; }
+    .has-photo-pair figure:nth-child(2) img { grid-row: 1 / 3; }
+    .has-photo-pair img { align-self: end; aspect-ratio: var(--photo-ratio); object-fit: cover; }
+    .has-photo-pair figcaption { align-self: start; }
   }
 
   @media (max-width: 760px) {
