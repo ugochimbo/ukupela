@@ -153,8 +153,9 @@ const icons = {
     .phase:nth-child(even) .milestone-photos { grid-column: 1; grid-row: 1; }
     .phase:nth-child(even) .milestone-copy { grid-column: 2; grid-row: 1; }
 
-    .phase .has-photo-below-copy {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    .phase .has-photo.has-photo-below-copy {
+      max-width: 61.5rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: auto auto auto;
       row-gap: 0;
       align-items: stretch;
