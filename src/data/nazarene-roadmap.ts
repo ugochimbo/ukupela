@@ -97,11 +97,9 @@ export const nazareneRoadmap: Phase[] = [
         status: 'upcoming',
         icon: 'handover',
         tasks: [
-          'Electrical installation, where applicable.',
           'Internal and external plastering.',
           'Floor finishing.',
           'Painting and final finishing works.',
-          'Classroom furnishing.',
           'Final inspection and quality checks.',
           'Official handover and opening of the classroom blocks.',
         ],
