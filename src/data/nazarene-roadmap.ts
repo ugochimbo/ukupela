@@ -3,6 +3,7 @@ import assessment from '../assets/nazarene-roadmap/site-assessment.webp';
 import tower from '../assets/nazarene-roadmap/water-tower.webp';
 import solar from '../assets/nazarene-roadmap/solar-pump.webp';
 import classroom from '../assets/nazarene-roadmap/classroom-block.webp';
+import sanitationBlockwork from '../assets/nazarene-roadmap/sanitation-blockwork.webp';
 import sanitation from '../assets/nazarene-roadmap/sanitation-construction.webp';
 import outdoor from '../assets/nazarene-roadmap/outdoor-classroom.webp';
 import visit from '../assets/nazarene-roadmap/project-visit.webp';
@@ -27,7 +28,7 @@ interface Milestone {
   tasks?: string[];
   photo?: Photo;
   secondaryPhoto?: Photo;
-  photoLayout?: 'pair';
+  photoLayout?: 'pair' | 'below-copy';
 }
 
 interface Phase {
@@ -91,7 +92,9 @@ export const nazareneRoadmap: Phase[] = [
       status: 'completed',
       icon: 'sanitation',
       description: ['New sanitation facilities were built to improve hygiene and support a healthier school environment.'],
-      photo: { src: sanitation, alt: 'A worker builds block walls inside the new sanitation facilities', caption: 'Construction of the new sanitation facilities, 2026.' },
+      photo: { src: sanitation, alt: 'Workers install a blue roof on the sanitation building', caption: 'Construction of the new sanitation facilities, 2026.' },
+      secondaryPhoto: { src: sanitationBlockwork, alt: 'A worker builds block walls inside the new sanitation facilities', caption: 'Blockwork for the new sanitation facilities, 2026.' },
+      photoLayout: 'below-copy',
     }],
   },
   {
