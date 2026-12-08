@@ -94,7 +94,7 @@ export const nazareneRoadmap: Phase[] = [
       status: 'completed',
       icon: 'sanitation',
       description: ['New sanitation facilities were built to improve hygiene and support a healthier school environment.'],
-      photo: { src: sanitation, alt: 'Workers install a blue roof on the sanitation building', caption: 'Construction of the new sanitation facilities, 2026.' },
+      photo: { src: sanitation, alt: 'A worker builds block walls inside the new sanitation facilities', caption: 'Construction of the new sanitation facilities, 2026.' },
     }],
   },
   {
@@ -110,7 +110,7 @@ export const nazareneRoadmap: Phase[] = [
         'The two additional classroom blocks are an important step towards addressing this need.',
       ],
       photo: { src: outdoor, alt: 'Caroline sits at a desk beside the blackboard in the outdoor classroom', caption: 'Caroline visiting the Grade 7 outdoor classroom.' },
-      secondaryPhoto: { src: visit, alt: 'Two people stand arm in arm beneath the Zambian flag at the school site', caption: 'Ukupela’s team on site in Zambia.' },
+      secondaryPhoto: { src: visit, alt: 'Three people beside the Zambian flag and water tower at the school site', caption: 'Caroline, Mr Ricky Nkonde and Ngosa, Ukupela’s volunteer in Zambia, during the 2026 project visit.' },
       photoLayout: 'pair',
     }],
   },
