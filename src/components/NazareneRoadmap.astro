@@ -1,0 +1,114 @@
+---
+import { nazareneRoadmap, statusLabels } from '../data/nazarene-roadmap';
+
+const icons = {
+  water: 'M12 2.5C9.5 6.5 5 10 5 14a7 7 0 0 0 14 0c0-4-4.5-7.5-7-11.5Z M8.5 14.5a3.5 3.5 0 0 0 3.5 3.5',
+  school: 'M3 10.5 12 3l9 7.5 M5 9v12h14V9 M10 21v-6h4v6 M12 9v2',
+  sanitation: 'M3 10h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2Z M11 16v5 M13 16v5 M9 21h6 M10 10V6a3 3 0 0 1 6 0v1',
+  construction: 'M3 5h18v14H3z M3 12h18 M9 5v7 M15 12v7',
+  handover: 'M3 21h18 M6 21V4h12v17 M14.5 13h.5 M8 4V2h8v2',
+};
+---
+<section class="roadmap" aria-labelledby="nazarene-roadmap-title" data-roadmap>
+  <header class="roadmap-intro">
+    <h2 id="nazarene-roadmap-title">Building the Future: Our Journey &amp; Milestones</h2>
+    <p>Step by step, we are transforming Nazarene Community School into a safe, sustainable and inspiring learning environment. Every milestone brings us closer to providing children with the educational opportunities they deserve.</p>
+  </header>
+
+  <ul class="legend" aria-label="Milestone statuses" role="list">
+    {Object.entries(statusLabels).map(([status, label]) => (
+      <li><span class:list={['status-mark', status]} aria-hidden="true"></span>{label}</li>
+    ))}
+  </ul>
+
+  <ol class="timeline" aria-label="Project timeline from 2024 to 2027" role="list">
+    {nazareneRoadmap.map(({ year, title, milestones }) => (
+      <li class:list={['phase', year === 2027 && 'featured']}>
+        <header class="phase-heading">
+          <h3><span class="year">{year}</span>{' '}{title}</h3>
+          {year === 2027 && <p>Anticipated completion</p>}
+        </header>
+        <ol class="milestones" role="list">
+          {milestones.map(({ title, status, icon, label, tasks }) => (
+            <li class="milestone">
+              <div class="milestone-meta">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={icons[icon]} />
+                </svg>
+                <span class="milestone-status"><span class:list={['status-mark', status]} aria-hidden="true"></span>{statusLabels[status]}</span>
+              </div>
+              <h4>{label && <span class="quarter">{label}</span>}{' '}{title}</h4>
+              <ul>{tasks.map((task) => <li>{task}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+    document.querySelectorAll('[data-roadmap] .phase').forEach((phase) => observer.observe(phase));
+  }
+</script>
+
+<style>
+  .roadmap { margin-top: clamp(3rem, 8vw, 7rem); padding-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--rule); }
+  .roadmap-intro h2 { max-width: 22ch; }
+  .roadmap-intro p { margin-top: 1rem; max-width: 66ch; color: var(--muted); font-size: 1.1rem; }
+  .legend, .timeline, .milestones { padding: 0; list-style: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; margin-block: 1.5rem 2rem; }
+  .legend li, .milestone-status { display: inline-flex; gap: .4rem; align-items: center; font-size: .79rem; font-weight: 650; }
+  .status-mark { width: .9rem; height: .9rem; flex: none; display: inline-grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; }
+  .status-mark.completed { color: var(--paper); background: var(--olive); border-color: var(--olive); }
+  .status-mark.completed::after { content: ''; width: .38rem; height: .2rem; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+  .status-mark.in-progress { color: var(--clay); }
+  .status-mark.in-progress::after { content: ''; width: .4rem; height: .4rem; background: currentColor; border-radius: 50%; }
+  .status-mark.upcoming { color: var(--muted); }
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); gap: clamp(.85rem, 2vw, 1.5rem); margin: 0; }
+  .timeline::before { content: ''; position: absolute; inset: .45rem 0 auto; border-top: 1px solid var(--rule); }
+  .phase { position: relative; min-width: 0; padding-top: 1.5rem; }
+  .phase::before { content: ''; position: absolute; top: .1rem; left: 0; width: .75rem; height: .75rem; border-radius: 50%; background: var(--olive); box-shadow: 0 0 0 .25rem var(--paper); }
+  .featured::before { background: var(--paper); border: 2px solid var(--clay); }
+  .phase-heading { min-height: 7.4rem; }
+  .phase-heading h3 { font: 700 1rem/1.3 system-ui, sans-serif; }
+  .year { display: block; margin-bottom: .35rem; font: 400 clamp(2.6rem, 5vw, 4.1rem)/1 Georgia, serif; letter-spacing: -.06em; color: var(--olive); }
+  .featured .year { color: var(--clay); }
+  .phase-heading p { margin-top: .3rem; color: var(--muted); font-size: .78rem; }
+  .milestones { display: grid; gap: .65rem; margin: .75rem 0 0; }
+  .milestone { background: var(--soft); border: 1px solid var(--rule); border-radius: .6rem; padding: clamp(.75rem, 1.5vw, 1.15rem); }
+  .featured .milestone { background: #fffaf0; border-left: 3px solid var(--clay); }
+  .milestone-meta { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .45rem; color: var(--olive); }
+  .milestone-meta svg { width: 1.4rem; height: 1.4rem; }
+  h4 { font-size: 1rem; line-height: 1.3; margin: .65rem 0 .45rem; }
+  .quarter { display: block; color: var(--clay); margin-bottom: .25rem; font-size: .78rem; letter-spacing: .06em; }
+  .milestone ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .88rem; }
+  .milestone ul li + li { margin-top: .3rem; }
+
+  @media (max-width: 900px) {
+    .timeline { grid-template-columns: 1fr; gap: 1.45rem; padding-left: 1.4rem; }
+    .timeline::before { inset: .45rem auto .5rem .35rem; border-top: 0; border-left: 1px solid var(--rule); }
+    .phase { padding-top: 0; }
+    .phase::before { top: .45rem; left: -1.4rem; }
+    .phase-heading { min-height: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .phase.in-view { animation: roadmap-enter .45s ease-out both; }
+    .milestone { transition: border-color .2s ease, box-shadow .2s ease; }
+    @keyframes roadmap-enter { from { opacity: .8; transform: translateY(.4rem); } }
+  }
+
+  @media (hover: hover) {
+    .milestone:hover { border-color: var(--clay); box-shadow: 0 4px 12px #3f2a1614; }
+  }
+</style>

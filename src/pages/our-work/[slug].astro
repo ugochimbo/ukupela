@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import NazareneRoadmap from '../../components/NazareneRoadmap.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
 import { base, projects, type Project } from '../../data/site';
 
@@ -21,5 +22,6 @@ const { project } = Astro.props as { project: Project };
     <div class="prose story-body">
       {project.story.map(({ heading, text }) => <section><h2>{heading}</h2><p>{text}</p></section>)}
     </div>
+    {project.slug === 'nazarene-community-school' && <NazareneRoadmap />}
   </article>
 </Site>
