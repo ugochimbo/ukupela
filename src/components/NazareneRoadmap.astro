@@ -56,7 +56,7 @@ const icons = {
                           class:list={[src.width > src.height && 'landscape-photo']}
                           format="webp"
                           widths={[320, 640, 960, 1280, src.width].filter((width, index, list) => width <= src.width && list.indexOf(width) === index)}
-                          sizes={paired ? '(min-width: 841px) min(32vw, 18.5rem), min(85vw, 25rem)' : '(min-width: 841px) min(37vw, 21.3rem), min(85vw, 25rem)'}
+                          sizes={paired ? '(min-width: 841px) min(32vw, 18.5rem), min(85vw, 25rem)' : '(min-width: 841px) min(40vw, 23.125rem), min(85vw, 25rem)'}
                           loading="lazy"
                           decoding="async"
                         />
@@ -158,8 +158,8 @@ const icons = {
     }
 
     .has-photo:not(.has-photo-pair) img.landscape-photo {
-      width: 115%;
-      aspect-ratio: 23 / 15;
+      width: 125%;
+      aspect-ratio: 5 / 3;
     }
 
     .has-photo-pair img { aspect-ratio: var(--photo-ratio); object-fit: cover; }
