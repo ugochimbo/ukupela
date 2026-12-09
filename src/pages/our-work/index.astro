@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import newClassroom from '../../assets/nazarene-school/new-classroom.webp';
 import Site from '../../layouts/Site.astro';
 import goal3 from '../../assets/sdg/goal-03.jpg';
 import goal4 from '../../assets/sdg/goal-04.jpg';
@@ -23,8 +25,10 @@ const description = 'At Ukupela Foundation, we turn compassion into practical ac
     <ul class="project-list">
       {projects.map((project) => (
         <li>
-          <a class:list={['project-row', project.image && 'with-image']} href={base + 'our-work/' + project.slug + '/'}>
-            {project.image && <ProjectImage image={{ ...project.image, alt: '' }} />}
+          <a class:list={['project-row', project.image && 'with-image', project.slug === 'bethel-homes' && 'bethel-homes-row']} href={base + 'our-work/' + project.slug + '/'}>
+            {project.slug === 'nazarene-community-school'
+              ? <Image src={newClassroom} alt="" widths={[400, 800, 1200]} sizes="(max-width: 600px) 91vw, 25rem" format="webp" quality={92} />
+              : project.image && <ProjectImage image={{ ...project.image, alt: '' }} />}
             <div>
               <p class="eyebrow">{project.area} <span aria-hidden="true">·</span> {project.period}</p>
               <h2>{project.title}</h2>
@@ -58,6 +62,8 @@ const description = 'At Ukupela Foundation, we turn compassion into practical ac
 
 
 <style>
+  .bethel-homes-row :global(img) { object-position: center top; }
+
   .work-intro { align-items: start; }
 
   .work-intro p {

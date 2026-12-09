@@ -61,8 +61,9 @@ export const projects: Project[] = [
     period: '2021',
     location: 'Lusaka, Zambia',
     summary: 'Working with UP Zambia to provide requested supplies for young people in detention.',
+    image: { file: 'youth-day-lusaka.webp', alt: 'Supplies collected for Ukupela’s Youth Day project in Lusaka', width: 698, height: 624 },
     story: [
-      { heading: 'Responding to a local request', text: 'On Zambia’s Youth Day in March 2021, Ukupela teamed up with Undikumbukire Project Zambia (UP Zambia). Using donor funds, the team bought items requested by an on-site contact.' },
+      { heading: 'Responding to a local request', text: 'On Zambia’s Youth Day on 12 March 2021, Ukupela teamed up with Undikumbukire Project Zambia (UP Zambia). Using donor funds, the team bought items requested by an on-site contact.' },
       { heading: 'The work of UP Zambia', text: 'UP Zambia helps young people in conflict with the law access legal representation and social support and advocates for restorative justice.' },
     ],
   },
@@ -73,9 +74,10 @@ export const projects: Project[] = [
     period: '2018–2019',
     location: 'Zambia',
     summary: 'Learning materials and classroom improvements for a school founded by Rosemary Mumba.',
+    image: { file: 'kafwa-drop-in-centre.webp', alt: 'Four women standing outside Kafwa Drop-In Centre', width: 630, height: 473 },
     story: [
       { heading: 'A school built around learners', text: 'Rosemary Mumba founded the centre to expand access to education, including for children with additional learning needs. Ukupela first visited in 2018 and contributed schoolbooks and drinks.' },
-      { heading: 'Support for the classroom', text: 'After learning what the centre needed, Ukupela helped cover window glass and labour for classrooms before the rainy season. A school fundraising effort in Bonn contributed to building materials and food in 2019.' },
+      { heading: 'Support for the classroom', text: 'After learning what the centre needed, Ukupela helped cover window glass and labour for classrooms before the rainy season. In 2019, pupils and families at an international school in Bonn raised funds through a cupcake sale. The funds went towards building materials and supplies such as mealie meal and sugar.' },
     ],
   },
   {
@@ -85,8 +87,9 @@ export const projects: Project[] = [
     period: '2018',
     location: 'Lusaka, Zambia',
     summary: 'Grocery supplies for a Lusaka children’s home run by sisters Mirriam and Hellen Mosha-Mumba.',
+    image: { file: 'bethel-homes.webp', alt: 'Ukupela’s grocery delivery during a visit to Bethel Homes', width: 780, height: 550 },
     story: [
-      { heading: 'Meeting the people behind the home', text: 'The sisters run Bethel Homes with support from family. The home provides shelter, nutrition and educational support. The Ukupela team visited in 2018 and contributed groceries.' },
+      { heading: 'Meeting the people behind the home', text: 'The sisters run Bethel Homes with support from family. The home was founded under Africa’s Children & Women Hope Foundation in Zambia. The home provides shelter, nutrition and educational support. The Ukupela team visited in 2018 and contributed groceries.' },
     ],
   },
   {
@@ -96,8 +99,9 @@ export const projects: Project[] = [
     period: '2017',
     location: 'Lusaka, Zambia',
     summary: 'Teaching books and clothing for Hope School in Lusaka’s Chipata compound.',
+    image: { file: 'hope-school.webp', alt: 'Pastor Lipenga Banda with Ukupela team members at Hope School', width: 1024, height: 576 },
     story: [
-      { heading: 'A visit to Hope School', text: 'In July 2017, the Ukupela team met the school community and contributed teaching books and clothing. Pastor Lipenga Banda led the school, a ministry of Missio Dei Christian Centre.' },
+      { heading: 'A visit to Hope School', text: 'On 27 July 2017, the Ukupela team met the school community and contributed teaching books and clothing. Pastor Lipenga Banda led the school, a ministry of Missio Dei Christian Centre.' },
     ],
   },
   {
@@ -107,8 +111,9 @@ export const projects: Project[] = [
     period: '2014–2018',
     location: 'Lusaka, Zambia',
     summary: 'Food, school supplies and clothing for a home supporting children in Lusaka.',
+    image: { file: 'chilenje-transient-home.webp', alt: 'Donated supplies being unpacked at Chilenje Transient Home', width: 780, height: 550 },
     story: [
-      { heading: 'Practical support over several visits', text: 'Ukupela first visited the home in 2014. The team spoke with the chief child care officer and delivered pantry staples. Further visits brought school supplies, clothing and toys.' },
+      { heading: 'Practical support over several visits', text: 'Ukupela first visited the home in 2014. The team spoke with the chief child care officer and delivered pantry staples. Ukupela sent school and basic first-aid supplies in 2015, followed by toys and clothing in 2016. The team returned with another box of donations in 2018.' },
       { heading: 'A community effort', text: 'Supporters in Germany collected and packed supplies, while local volunteers helped deliver them. The 2017 Christmas market in Bonn helped fund a shipment that included clothing for the home.' },
     ],
   },
