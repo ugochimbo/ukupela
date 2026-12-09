@@ -10,15 +10,20 @@ export function getStaticPaths() {
 }
 const { project } = Astro.props as { project: Project };
 const isNazarene = project.slug === 'nazarene-community-school';
+const title = isNazarene ? 'Building a Better Future at Nazarene' : project.title;
+const summary = isNazarene
+  ? 'Transforming Nazarene Community School through a solar-powered water supply and a new permanent classroom, creating a better learning environment in partnership with the local community.'
+  : project.summary;
+const location = isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.location;
 ---
-<Site title={project.title} description={project.summary} section="our-work/">
+<Site title={title} description={summary} section="our-work/">
   <article class="wrap project-story">
     <header class="story-heading">
       <a class="text-link" href={base + 'our-work/'}><span aria-hidden="true">←</span> All projects</a>
       <p class="eyebrow">{project.area} <span aria-hidden="true">·</span> {project.period}</p>
-      <h1>{project.title}</h1>
-      <p class="lede">{project.summary}</p>
-      <p class="location">{project.location}</p>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+      <p class="location">{location}</p>
     </header>
     {isNazarene ? <NazareneSchoolPhotos /> : project.image && <figure class="story-figure"><ProjectImage image={project.image} eager /></figure>}
     {project.story.length > 0 && (
