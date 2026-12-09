@@ -33,8 +33,9 @@ const icons = {
           {milestones.map(({ title, status, icon, quarter, id, description, tasks, photo, secondaryPhoto }) => {
             const photos = [photo, secondaryPhoto].filter((item) => item !== undefined);
             const paired = photos.length === 2;
+            const portraitPair = paired && photos.every(({ src }) => src.height > src.width);
             return (
-              <li class:list={['milestone', photos.length && 'has-photo', paired && 'has-photo-pair']}>
+              <li class:list={['milestone', photos.length && 'has-photo', paired && 'has-photo-pair', portraitPair && 'has-portrait-pair']}>
                 <div class="milestone-copy">
                   <div class="milestone-meta">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -55,7 +56,7 @@ const icons = {
                           alt={alt}
                           format="webp"
                           widths={[320, 640, 960, 1280, src.width].filter((width, index, list) => width <= src.width && list.indexOf(width) === index)}
-                          sizes="(max-width: 840px) 85vw, min(43vw, 29rem)"
+                          sizes={portraitPair ? '(max-width: 840px) min(85vw, 17rem), 18.5rem' : '(max-width: 840px) 85vw, min(43vw, 29rem)'}
                           loading="lazy"
                           decoding="async"
                         />
@@ -144,6 +145,10 @@ const icons = {
   .featured .milestone { padding: clamp(.85rem, 2vw, 1.25rem); background: var(--surface); border: 1px solid var(--rule); border-top: 2px solid var(--accent); border-radius: .2rem .2rem .5rem .5rem; }
   .featured h4 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
 
+  @media (max-width: 840px) {
+    .has-portrait-pair .milestone-photos { width: min(100%, 17rem); }
+  }
+
   @media (min-width: 841px) {
     .has-photo {
       max-width: 61.5rem;
@@ -155,6 +160,8 @@ const icons = {
       row-gap: 0;
       align-items: stretch;
     }
+    .has-portrait-pair { max-width: 40.5rem; }
+
     .has-photo-pair .milestone-copy {
       grid-column: 1;
       grid-row: 1;
