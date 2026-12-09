@@ -21,7 +21,7 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
         <span class="menu-icon" aria-hidden="true"></span>
         Menu
       </button>
-      <a class="donate button" href={base + donate.path} aria-current={isCurrent(donate.path) ? 'page' : undefined}>
+      <a class="donate button button-giving" href={base + donate.path} aria-current={isCurrent(donate.path) ? 'page' : undefined}>
         {donate.label} <span aria-hidden="true">↗</span>
       </a>
     </div>
@@ -73,10 +73,10 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
     position: sticky;
     z-index: 2;
     top: 0;
-    background: #fffaf0;
-    border-top: 3px solid var(--clay);
-    border-bottom: 1px solid #e4d8c5;
-    box-shadow: 0 5px 18px #3f2a1610;
+    background: var(--surface);
+    border-top: 3px solid var(--heading);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 5px 18px var(--shadow-soft);
   }
 
   .header-inner {
@@ -93,9 +93,10 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
     align-items: center;
     gap: .15rem;
     padding: .25rem;
-    border: 1px solid #e9dfcf;
+    border: 1px solid var(--rule);
     border-radius: .65rem;
-    background: #f5eee2;
+    color: var(--inverse-text);
+    background: var(--inverse-surface);
   }
 
   .primary-nav a {
@@ -109,12 +110,11 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
 
   .primary-nav a:hover,
   .primary-nav a.active {
-    background: #e9ddca;
-    color: #472e19;
+    background: var(--action-hover);
   }
 
   .primary-nav a.active {
-    box-shadow: inset 0 -2px var(--clay);
+    box-shadow: inset 0 -2px var(--highlight);
   }
 
   .header-actions {
@@ -128,12 +128,10 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
     min-height: 2.75rem;
     padding: .55rem .95rem;
     border-radius: .45rem;
-    background: var(--clay);
   }
 
-  .donate:hover,
   .donate[aria-current] {
-    background: var(--olive);
+    box-shadow: inset 0 -2px var(--link-hover);
   }
 
   .menu-toggle {
@@ -165,9 +163,9 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
       gap: .45rem;
       min-height: 2.75rem;
       padding: .35rem .55rem;
-      color: var(--ink);
-      background: #f5eee2;
-      border: 1px solid #e9dfcf;
+      color: var(--inverse-text);
+      background: var(--inverse-surface);
+      border: 1px solid var(--rule);
       border-radius: .45rem;
       cursor: pointer;
       font: 650 .85rem/1 system-ui, sans-serif;
@@ -190,10 +188,10 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
       inset: 100% 0 auto;
       padding: .75rem 4.5% 1rem;
       border: 0;
-      border-bottom: 1px solid #e4d8c5;
+      border-bottom: 1px solid var(--rule);
       border-radius: 0;
-      background: #fffaf0;
-      box-shadow: 0 10px 15px #3f2a1620;
+      background: var(--inverse-surface);
+      box-shadow: 0 10px 15px var(--shadow-raised);
     }
 
     [data-menu-open] .primary-nav {

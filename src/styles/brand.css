@@ -1,0 +1,34 @@
+:root {
+  /* Official palette */
+  --brand-teal: #224240;
+  --brand-amber: #DF9E3B;
+  --brand-sand: #CCA881;
+  --brand-bronze: #AB6B26;
+  --brand-umber: #54381B;
+  --brand-chestnut: #704119;
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+
+  /* Shared roles */
+  --surface: var(--brand-white);
+  --surface-selected: var(--brand-sand);
+  --ink: var(--brand-black);
+  --muted: var(--brand-umber);
+  --heading: var(--brand-teal);
+  --link: var(--brand-chestnut);
+  --link-hover: var(--brand-umber);
+  --rule: var(--brand-sand);
+  --accent: var(--brand-bronze);
+  --inverse-surface: var(--brand-teal);
+  --inverse-text: var(--brand-white);
+  --inverse-muted: var(--brand-sand);
+  --action: var(--brand-teal);
+  --action-text: var(--brand-white);
+  --action-hover: var(--brand-umber);
+  --highlight: var(--brand-amber);
+  --giving: var(--highlight);
+  --giving-text: var(--brand-black);
+  --giving-hover: var(--brand-sand);
+  --shadow-soft: color-mix(in srgb, var(--brand-umber) 9%, transparent);
+  --shadow-raised: color-mix(in srgb, var(--brand-umber) 18%, transparent);
+}
