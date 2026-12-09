@@ -28,6 +28,7 @@ interface Milestone {
   tasks?: string[];
   photo?: Photo;
   secondaryPhoto?: Photo;
+  compactPhotos?: boolean;
 }
 
 interface Phase {
@@ -87,6 +88,7 @@ export const nazareneRoadmap: Phase[] = [
     title: 'Improving Sanitation',
     milestones: [{
       title: 'Sanitation Facilities',
+      compactPhotos: true,
       status: 'completed',
       icon: 'sanitation',
       description: ['New sanitation facilities were built to improve hygiene and support a healthier school environment.'],
@@ -99,6 +101,7 @@ export const nazareneRoadmap: Phase[] = [
     title: 'Ukupela on the Ground',
     milestones: [{
       title: 'Project Visit & Educational Needs',
+      compactPhotos: true,
       status: 'completed',
       icon: 'school',
       description: [
