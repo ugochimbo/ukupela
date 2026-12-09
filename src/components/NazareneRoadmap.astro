@@ -53,6 +53,7 @@ const icons = {
                         <Image
                           src={src}
                           alt={alt}
+                          class:list={[src.width > src.height && 'landscape-photo']}
                           format="webp"
                           widths={[320, 640, 960, 1280, src.width].filter((width, index, list) => width <= src.width && list.indexOf(width) === index)}
                           sizes="(min-width: 841px) min(32vw, 18.5rem), min(85vw, 25rem)"
@@ -139,6 +140,7 @@ const icons = {
   .milestone-photos { display: grid; gap: .9rem; min-width: 0; max-width: 25rem; }
   .milestone-photos figure { min-width: 0; }
   .milestone-photos img { width: 100%; height: auto; border-radius: .4rem; }
+  .milestone-photos img.landscape-photo { aspect-ratio: 4 / 3; }
   .milestone-photos figcaption { margin-top: .4rem; color: var(--muted); font-size: .8rem; }
   .featured .milestones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
   .featured .milestone { padding: clamp(.85rem, 2vw, 1.25rem); background: var(--surface); border: 1px solid var(--rule); border-top: 2px solid var(--accent); border-radius: .2rem .2rem .5rem .5rem; }
