@@ -3,6 +3,7 @@ import '../styles/site.css';
 import { base, email, navigation } from '../data/site';
 import Header from '../components/Header.astro';
 import Wordmark from '../components/Wordmark.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 
 interface Props {
   title?: string;
@@ -39,6 +40,7 @@ const isDevelopment = Astro.site?.hostname !== 'ukupela-foundation.org';
         <div>
           <h2>Get in touch</h2>
           <ul><li><a href={base + 'contact/'}>Contact us</a></li><li><a href={'mailto:' + email}>{email}</a></li></ul>
+          <SocialLinks />
         </div>
         <div>
           <h2>Bank details</h2>
