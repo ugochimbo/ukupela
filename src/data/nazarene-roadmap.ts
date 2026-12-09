@@ -4,6 +4,7 @@ import communityVisit from '../assets/nazarene-roadmap/community-site-visit.webp
 import tower from '../assets/nazarene-roadmap/water-tower.webp';
 import solar from '../assets/nazarene-roadmap/solar-pump.webp';
 import classroom from '../assets/nazarene-roadmap/classroom-block.webp';
+import classroomCommunity from '../assets/nazarene-roadmap/classroom-community.webp';
 import sanitationBlockwork from '../assets/nazarene-roadmap/sanitation-blockwork.webp';
 import sanitation from '../assets/nazarene-roadmap/sanitation-construction.webp';
 import outdoor from '../assets/nazarene-roadmap/outdoor-classroom.webp';
@@ -65,7 +66,8 @@ export const nazareneRoadmap: Phase[] = [
       title: 'First Classroom Block',
       description: ['The first of three planned classroom blocks was completed at Nazarene Community School. The building comprises:'],
       tasks: ['A classroom.', 'An office.', 'A storeroom.', 'A strongroom.', 'A veranda.'],
-      photo: { src: classroom, alt: 'People approach the completed classroom block with its blue roof and covered veranda', caption: 'The completed first classroom block, August 2025.' },
+      photo: { src: classroomCommunity, alt: 'Pupils and adults gather outside the new classroom block', caption: 'The school community outside the first classroom block.' },
+      secondaryPhoto: { src: classroom, alt: 'People approach the completed classroom block with its blue roof and covered veranda', caption: 'The completed first classroom block, August 2025.' },
     }],
   },
   {
