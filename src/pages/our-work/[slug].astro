@@ -19,9 +19,11 @@ const { project } = Astro.props as { project: Project };
       <p class="location">{project.location}</p>
     </header>
     {project.image && <figure class="story-figure"><ProjectImage image={project.image} eager /></figure>}
-    <div class="prose story-body">
-      {project.story.map(({ heading, text }) => <section><h2>{heading}</h2><p>{text}</p></section>)}
-    </div>
+    {project.story.length > 0 && (
+      <div class="prose story-body">
+        {project.story.map(({ heading, text }) => <section><h2>{heading}</h2><p>{text}</p></section>)}
+      </div>
+    )}
     {project.slug === 'nazarene-community-school' && <NazareneRoadmap />}
   </article>
 </Site>

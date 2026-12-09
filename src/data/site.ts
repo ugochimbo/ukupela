@@ -46,11 +46,7 @@ export const projects: Project[] = [
     location: 'Chibombo District, Zambia',
     summary: 'A solar-powered water supply and a permanent classroom, built with the school community in Chitanda.',
     image: { file: 'nazarene-classroom.webp', alt: 'The completed Nazarene classroom block with a blue roof', width: 1024, height: 525 },
-    story: [
-      { heading: 'Water comes first', text: 'Ukupela and its partners completed a solar-powered water supply in 2024. The borehole served the school community and supplied water for construction on site.' },
-      { heading: 'From foundations to a classroom', text: 'The parent–teacher association and local community helped dig the foundations and worked alongside contractors. The first classroom block was completed in August 2025, with a teacher’s office and rooms for storage and school records. The district councillor provided desks and chairs.' },
-      { heading: 'The next phase', text: 'The foundation’s project report describes two further classrooms and improved sanitation facilities as part of the next phase.' },
-    ],
+    story: [],
   },
   {
     slug: 'liteta-district-hospital',

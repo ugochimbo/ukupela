@@ -9,8 +9,6 @@ import outdoor from '../assets/nazarene-roadmap/outdoor-classroom.webp';
 import visit from '../assets/nazarene-roadmap/project-visit.webp';
 import foundation from '../assets/nazarene-roadmap/classroom-foundations.webp';
 
-type Status = 'completed' | 'in-progress' | 'upcoming';
-type Icon = 'water' | 'school' | 'sanitation' | 'construction' | 'handover';
 
 interface Photo {
   src: ImageMetadata;
@@ -20,8 +18,6 @@ interface Photo {
 
 interface Milestone {
   title: string;
-  status: Status;
-  icon: Icon;
   quarter?: string;
   id?: string;
   description?: string[];
@@ -37,20 +33,12 @@ interface Phase {
   milestones: Milestone[];
 }
 
-export const statusLabels: Record<Status, string> = {
-  completed: 'Completed',
-  'in-progress': 'In progress',
-  upcoming: 'Upcoming',
-};
-
 export const nazareneRoadmap: Phase[] = [
   {
     year: 2024,
     title: 'Laying the Groundwork',
     milestones: [{
       title: 'Feasibility & Community Engagement',
-      status: 'completed',
-      icon: 'construction',
       description: [
         'In 2024, Ukupela visited Nazarene Community School to assess the existing infrastructure, engage with local stakeholders and evaluate the feasibility of developing the school.',
         'This visit laid the groundwork for the school’s long-term development.',
@@ -63,8 +51,6 @@ export const nazareneRoadmap: Phase[] = [
     title: 'Access to Clean Water',
     milestones: [{
       title: 'Independent Solar-Powered Water Supply',
-      status: 'completed',
-      icon: 'water',
       description: ['Ukupela established a fully independent, solar-powered water supply, providing the school with its own water infrastructure.'],
       photo: { src: tower, alt: 'A green water tank on a raised steel tower', caption: 'The school’s water tower.' },
       secondaryPhoto: { src: solar, alt: 'Solar panels beside the school’s water pumping equipment', caption: 'The solar-powered water pumping system.' },
@@ -75,8 +61,6 @@ export const nazareneRoadmap: Phase[] = [
     title: 'Creating Learning Spaces',
     milestones: [{
       title: 'First Classroom Block',
-      status: 'completed',
-      icon: 'school',
       description: ['The first of three planned classroom blocks was completed at Nazarene Community School. The building comprises:'],
       tasks: ['A classroom.', 'An office.', 'A storeroom.', 'A strongroom.', 'A veranda.'],
       photo: { src: classroom, alt: 'People approach the completed classroom block with its blue roof and covered veranda', caption: 'The completed first classroom block, August 2025.' },
@@ -87,8 +71,6 @@ export const nazareneRoadmap: Phase[] = [
     title: 'Improving Sanitation',
     milestones: [{
       title: 'Sanitation Facilities',
-      status: 'completed',
-      icon: 'sanitation',
       description: ['New sanitation facilities were built to improve hygiene and support a healthier school environment.'],
       photo: { src: sanitationBlockwork, alt: 'A worker builds block walls inside the new sanitation facilities', caption: 'Blockwork for the new sanitation facilities, 2026.' },
       secondaryPhoto: { src: sanitation, alt: 'Workers install a blue roof on the sanitation building', caption: 'Construction of the new sanitation facilities, 2026.' },
@@ -99,8 +81,6 @@ export const nazareneRoadmap: Phase[] = [
     title: 'Ukupela on the Ground',
     milestones: [{
       title: 'Project Visit & Educational Needs',
-      status: 'completed',
-      icon: 'school',
       description: [
         'Caroline, Mr Ricky Nkonde and Ngosa, Ukupela’s volunteer in Zambia, visited the school in 2026.',
         'Despite the completion of the first classroom block, Grade 7 pupils continue to attend lessons outdoors because there is insufficient classroom space. Additional classrooms are particularly important as pupils prepare for examinations and the transition to secondary school.',
@@ -117,17 +97,13 @@ export const nazareneRoadmap: Phase[] = [
       {
         id: 'M1',
         title: 'Foundation Construction',
-        status: 'in-progress',
-        icon: 'construction',
-        description: ['Foundation construction for two additional classroom blocks, including site preparation, excavation, procurement of construction materials and foundation blockwork.'],
+        description: ['Work on the foundations for two additional classroom blocks is complete. It included site preparation, excavation, procurement of construction materials and foundation blockwork.'],
         photo: { src: foundation, alt: 'Foundation blockwork and excavated ground at the construction site', caption: 'Foundation construction for the additional classroom blocks, November 2026.' },
       },
       {
         id: 'M2',
         title: 'Concrete Floor Slabs',
-        status: 'in-progress',
-        icon: 'construction',
-        description: ['Construction of concrete floor slabs for both additional classroom blocks.'],
+        description: ['The concrete floor slabs for both additional classroom blocks are complete.'],
       },
     ],
   },
@@ -139,22 +115,16 @@ export const nazareneRoadmap: Phase[] = [
       {
         quarter: 'Q1', id: 'M3',
         title: 'Superstructure',
-        status: 'upcoming',
-        icon: 'construction',
         tasks: ['Wall construction (blockwork).', 'Lintel and ring beam construction.'],
       },
       {
         quarter: 'Q2', id: 'M4',
         title: 'Roofing & Building Enclosure',
-        status: 'upcoming',
-        icon: 'school',
         tasks: ['Roof structure installation.', 'Roof covering.', 'Installation of windows and doors.'],
       },
       {
         quarter: 'Q3', id: 'M5',
         title: 'Finishing & Handover',
-        status: 'upcoming',
-        icon: 'handover',
         tasks: [
           'Internal and external plastering.',
           'Floor finishing.',

@@ -1,14 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { nazareneRoadmap, statusLabels } from '../data/nazarene-roadmap';
-
-const icons = {
-  water: 'M12 2.5C9.5 6.5 5 10 5 14a7 7 0 0 0 14 0c0-4-4.5-7.5-7-11.5Z M8.5 14.5a3.5 3.5 0 0 0 3.5 3.5',
-  school: 'M3 10.5 12 3l9 7.5 M5 9v12h14V9 M10 21v-6h4v6 M12 9v2',
-  sanitation: 'M3 10h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2Z M11 16v5 M13 16v5 M9 21h6 M10 10V6a3 3 0 0 1 6 0v1',
-  construction: 'M3 5h18v14H3z M3 12h18 M9 5v7 M15 12v7',
-  handover: 'M3 21h18 M6 21V4h12v17 M14.5 13h.5 M8 4V2h8v2',
-};
+import { nazareneRoadmap } from '../data/nazarene-roadmap';
 ---
 <section class="roadmap" aria-labelledby="nazarene-roadmap-title" data-roadmap>
   <header class="roadmap-intro">
@@ -16,61 +8,52 @@ const icons = {
     <p>Step by step, we are transforming Nazarene Community School into a safe, sustainable and inspiring learning environment. Every milestone brings us closer to providing children with the educational opportunities they deserve.</p>
   </header>
 
-  <ul class="legend" aria-label="Milestone statuses" role="list">
-    {Object.entries(statusLabels).map(([status, label]) => (
-      <li><span class:list={['status-mark', status]} aria-hidden="true"></span>{label}</li>
-    ))}
-  </ul>
-
   <ol class="timeline" aria-label="Project timeline from 2024 to 2027" role="list">
-    {nazareneRoadmap.map(({ year, title, milestones, target }) => (
-      <li class:list={['phase', target && 'featured']}>
-        <header class="phase-heading">
-          <h3><span class="year">{year}</span>{' '}{title}</h3>
-          {target && <p>{target}</p>}
-        </header>
-        <ol class="milestones" role="list">
-          {milestones.map(({ title, status, icon, quarter, id, description, tasks, photo, secondaryPhoto }) => {
-            const photos = [photo, secondaryPhoto].filter((item) => item !== undefined);
-            const paired = photos.length === 2;
-            return (
-              <li class:list={['milestone', photos.length && 'has-photo', paired && 'has-photo-pair']}>
-                <div class="milestone-copy">
-                  <div class="milestone-meta">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d={icons[icon]} />
-                    </svg>
-                    <span class="milestone-status"><span class:list={['status-mark', status]} aria-hidden="true"></span>{statusLabels[status]}</span>
+    {nazareneRoadmap.map(({ year, title, milestones, target }, index) => {
+      const startsYear = year !== nazareneRoadmap[index - 1]?.year;
+      return (
+        <li class:list={['phase', startsYear && 'year-start', target && 'featured']}>
+          <header class="phase-heading">
+            <h3>{startsYear && <span class="year">{year}</span>}{' '}{title}</h3>
+            {target && <p>{target}</p>}
+          </header>
+          <ol class="milestones" role="list">
+            {milestones.map(({ title, quarter, id, description, tasks, photo, secondaryPhoto }) => {
+              const photos = [photo, secondaryPhoto].filter((item) => item !== undefined);
+              const paired = photos.length === 2;
+              return (
+                <li class:list={['milestone', photos.length && 'has-photo', paired && 'has-photo-pair']}>
+                  <div class="milestone-copy">
+                    <h4>{id && <span class="quarter">{quarter ? quarter + ' | ' : ''}{id}</span>}{' '}{title}</h4>
+                    {description?.map((paragraph) => <p>{paragraph}</p>)}
+                    {tasks && <ul>{tasks.map((task) => <li>{task}</li>)}</ul>}
                   </div>
-                  <h4>{id && <span class="quarter">{quarter ? quarter + ' | ' : ''}{id}</span>}{' '}{title}</h4>
-                  {description?.map((paragraph) => <p>{paragraph}</p>)}
-                  {tasks && <ul>{tasks.map((task) => <li>{task}</li>)}</ul>}
-                </div>
-                {photos.length > 0 && (
-                  <div class="milestone-photos" style={paired ? { '--photo-ratio': photos[0].src.width + ' / ' + photos[0].src.height } : undefined}>
-                    {photos.map(({ src, alt, caption }) => (
-                      <figure>
-                        <Image
-                          src={src}
-                          alt={alt}
-                          class:list={[src.width > src.height && 'landscape-photo']}
-                          format="webp"
-                          widths={[320, 640, 960, 1280, src.width].filter((width, index, list) => width <= src.width && list.indexOf(width) === index)}
-                          sizes={paired ? '(min-width: 841px) min(32vw, 18.5rem), min(85vw, 25rem)' : '(min-width: 841px) min(40vw, 23.125rem), min(85vw, 25rem)'}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <figcaption>{caption}</figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </li>
-    ))}
+                  {photos.length > 0 && (
+                    <div class="milestone-photos" style={paired ? { '--photo-ratio': photos[0].src.width + ' / ' + photos[0].src.height } : undefined}>
+                      {photos.map(({ src, alt, caption }) => (
+                        <figure>
+                          <Image
+                            src={src}
+                            alt={alt}
+                            class:list={[src.width > src.height && 'landscape-photo']}
+                            format="webp"
+                            widths={[320, 640, 960, 1280, src.width].filter((width, index, list) => width <= src.width && list.indexOf(width) === index)}
+                            sizes={paired ? '(min-width: 841px) min(32vw, 18.5rem), min(85vw, 25rem)' : '(min-width: 841px) min(40vw, 23.125rem), min(85vw, 25rem)'}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <figcaption>{caption}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </li>
+      );
+    })}
   </ol>
 </section>
 
@@ -89,23 +72,15 @@ const icons = {
 </script>
 
 <style>
-  .roadmap { margin-top: clamp(3rem, 8vw, 7rem); padding-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--rule); }
+  .roadmap { margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--rule); }
   .roadmap-intro h2 { max-width: 22ch; }
   .roadmap-intro p { margin-top: 1rem; max-width: 66ch; color: var(--muted); font-size: 1.1rem; }
-  .legend, .timeline, .milestones { padding: 0; list-style: none; }
-  .legend { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; margin-block: 1.5rem 2rem; }
-  .legend li, .milestone-status { display: inline-flex; gap: .4rem; align-items: center; font-size: .79rem; font-weight: 650; }
-  .status-mark { width: .9rem; height: .9rem; flex: none; display: inline-grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; }
-  .status-mark.completed { color: var(--surface); background: var(--heading); border-color: var(--heading); }
-  .status-mark.completed::after { content: ''; width: .38rem; height: .2rem; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
-  .status-mark.in-progress { color: var(--link); }
-  .status-mark.in-progress::after { content: ''; width: .4rem; height: .4rem; background: currentColor; border-radius: 50%; }
-  .status-mark.upcoming { color: var(--muted); }
-  .timeline { position: relative; margin: 0; padding-left: clamp(1.35rem, 3.5vw, 3rem); }
+  .timeline, .milestones { padding: 0; list-style: none; }
+  .timeline { position: relative; margin: clamp(1.5rem, 3vw, 2rem) 0 0; padding-left: clamp(1.35rem, 3.5vw, 3rem); }
   .timeline::before { content: ''; position: absolute; inset: .7rem auto .5rem .4rem; border-left: 1px solid var(--rule); }
   .phase { position: relative; min-width: 0; padding-bottom: clamp(1.7rem, 3.5vw, 3.25rem); }
   .phase:last-child { padding-bottom: 0; }
-  .phase::before {
+  .year-start::before {
     content: '';
     position: absolute;
     top: .65rem;
@@ -127,8 +102,6 @@ const icons = {
   .milestones { display: grid; gap: clamp(1rem, 2vw, 1.5rem); margin: clamp(.85rem, 2vw, 1.35rem) 0 0; }
   .milestone { min-width: 0; }
   .milestone-copy { max-width: 60ch; }
-  .milestone-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; color: var(--heading); }
-  .milestone-meta svg { width: 1.35rem; height: 1.35rem; flex: none; }
   h4 { font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 2.45rem); font-weight: 400; line-height: 1.08; margin: .75rem 0 .65rem; }
   .quarter { display: block; color: var(--link); margin-bottom: .38rem; font: 700 .82rem/1.3 system-ui, sans-serif; letter-spacing: .045em; }
   .milestone p, .milestone ul { color: var(--muted); font-size: .97rem; }
