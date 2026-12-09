@@ -49,7 +49,7 @@ const members: BoardMember[] = [
   @media (min-width: 64rem) {
     .board-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      max-width: 44.2rem;
+      max-width: var(--board-row-width, 44.2rem);
     }
   }
 

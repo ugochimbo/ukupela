@@ -7,12 +7,10 @@ import { base, sponsors } from '../../data/site';
 
 import eventStand from '../../assets/community/ukupela-event-01.webp';
 import groupGathering from '../../assets/community/ukupela-event-02.webp';
-import indoorStand from '../../assets/community/ukupela-event-03.webp';
 
 const memberPhotos = [
-  { image: eventStand, alt: 'Ukupela members behind a table at an outdoor community event', sizes: '(max-width: 36rem) 85vw, 16rem' },
-  { image: groupGathering, alt: 'Ukupela members posing together at an indoor gathering', sizes: '(max-width: 36rem) 85vw, 16rem' },
-  { image: indoorStand, alt: 'Ukupela members at an indoor event stand with a colourful display', sizes: '(max-width: 36rem) 85vw, 25rem' },
+  { image: eventStand, alt: 'Ukupela members behind a table at an outdoor community event', sizes: '(max-width: 36rem) min(91vw, 23rem), min(45vw, 39rem)' },
+  { image: groupGathering, alt: 'Ukupela members posing together at an indoor gathering', sizes: '(max-width: 36rem) min(91vw, 23rem), min(45vw, 39rem)' },
 ];
 
 const description = 'Ukupela means “to give.” We are a registered association in Germany working alongside local partners in Zambia.';
@@ -21,7 +19,7 @@ const description = 'Ukupela means “to give.” We are a registered associatio
   <PageHeading title="About Ukupela" description={description}>
     <div class="member-photos">
       {memberPhotos.map(({ image, alt, sizes }) => (
-        <Image src={image} alt={alt} widths={[320, 560, 800, 1120]} sizes={sizes} format="webp" quality={90} />
+        <Image src={image} alt={alt} widths={[360, 560, 760, 1120, 1280, 1600]} sizes={sizes} format="webp" quality={96} />
       ))}
     </div>
   </PageHeading>
@@ -46,11 +44,14 @@ const description = 'Ukupela means “to give.” We are a registered associatio
 </Site>
 
 <style>
+  :global(main):has(.member-photos) {
+    --board-row-width: 44.2rem;
+  }
+
   .member-photos {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 6.16fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(.65rem, 1.5vw, 1.25rem);
-    max-width: 58rem;
     margin-top: clamp(1.5rem, 3vw, 2.25rem);
     align-items: start;
   }
@@ -60,6 +61,13 @@ const description = 'Ukupela means “to give.” We are a registered associatio
     width: 100%;
     height: auto;
     border-radius: .4rem;
+  }
+
+  @media (min-width: 64rem) {
+    .member-photos {
+      /* Match the right edge of the capped portrait grid in the board's split layout. */
+      max-width: calc(40% + clamp(.6rem, 3vw, 3rem) + var(--board-row-width));
+    }
   }
 
   @media (max-width: 36rem) {
