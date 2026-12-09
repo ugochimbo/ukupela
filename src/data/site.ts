@@ -12,13 +12,6 @@ export const navigation = [
   { path: 'donate/', label: 'Donate' },
 ];
 
-export const board = [
-  { name: 'Caroline Gasse', role: 'Chairperson' },
-  { name: 'Abigail Gasse', role: 'Vice Chairperson' },
-  { name: 'Burcu Laser', role: 'Treasurer' },
-  { name: 'Tissah Kombe', role: 'Secretary' },
-];
-
 export const sponsors = [
   { name: 'Artemis Franchise GmbH', url: 'https://www.artemis-franchise.com/' },
   { name: 'DeFuTech', url: 'https://defutech.de/' },
