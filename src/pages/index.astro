@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import adventsmarkt from '../assets/home/adventsmarkt.webp';
 import Site from '../layouts/Site.astro';
 import ProjectImage from '../components/ProjectImage.astro';
 import { base, projects } from '../data/site';
@@ -10,27 +12,25 @@ const mission = 'We work with local partners in Zambia to expand children’s ac
   <section class="hero wrap" aria-labelledby="home-title">
     <div class="hero-copy">
       <p class="eyebrow">Ukupela Foundation e.V.</p>
-      <h1 id="home-title">In Our Youth <em>Lies The Future</em></h1>
+      <h1 id="home-title">In Our Youth <span>Lies The Future</span></h1>
       <p class="lede">{mission}</p>
       <div class="actions">
         <a class="button" href={base + 'our-work/'}>Explore our work <span aria-hidden="true">→</span></a>
         <a class="text-link" href={base + 'get-involved/'}>Get involved</a>
       </div>
     </div>
-    {school.image && (
-      <figure class="hero-feature">
-        <div class="hero-photo">
-          <ProjectImage image={school.image} eager />
-        </div>
-        <figcaption class="hero-caption">
-          <img class="hero-inset" src={base + 'gallery/nazarene-site.webp'} alt="Community members gathered at the school construction site" width="1024" height="683" decoding="async" />
-          <div class="hero-story">
-            <p class="eyebrow">{school.location}</p>
-            <a href={base + 'our-work/' + school.slug + '/'}>{school.title} <span aria-hidden="true">↗</span></a>
-          </div>
-        </figcaption>
-      </figure>
-    )}
+    <div class="hero-photo">
+      <Image
+        src={adventsmarkt}
+        alt="Four Ukupela team members behind a table at an Advent market"
+        widths={[480, 800, 1200, 1600]}
+        sizes="(max-width: 800px) 91vw, 42rem"
+        format="webp"
+        quality={92}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
   </section>
 
   <section class="focus-band" aria-labelledby="focus-title">
