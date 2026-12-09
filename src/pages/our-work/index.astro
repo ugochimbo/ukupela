@@ -2,17 +2,8 @@
 import { Image } from 'astro:assets';
 import newClassroom from '../../assets/nazarene-school/new-classroom.webp';
 import Site from '../../layouts/Site.astro';
-import goal3 from '../../assets/sdg/goal-03.jpg';
-import goal4 from '../../assets/sdg/goal-04.jpg';
-import goal10 from '../../assets/sdg/goal-10.jpg';
 import ProjectImage from '../../components/ProjectImage.astro';
 import { base, projects } from '../../data/site';
-
-const goals = [
-  { number: 3, title: 'Good Health and Well-being', graphic: goal3 },
-  { number: 4, title: 'Quality Education', graphic: goal4 },
-  { number: 10, title: 'Reduced Inequalities', graphic: goal10 },
-];
 
 const description = 'At Ukupela Foundation, we turn compassion into practical action through education, healthcare and social support. Working alongside local communities and institutions in Zambia, we address immediate needs while creating lasting opportunities for children and their communities.';
 ---
@@ -40,24 +31,6 @@ const description = 'At Ukupela Foundation, we turn compassion into practical ac
       ))}
     </ul>
   </section>
-  <section class="wrap section split rule" aria-labelledby="sdg-title">
-    <h2 id="sdg-title">Our Commitment to Sustainable Development</h2>
-    <div class="prose">
-      <p>Our work contributes to the United Nations Sustainable Development Goals (SDGs), reflecting our commitment to a healthier, more inclusive and equitable future for children in Zambia.</p>
-      <ul class="plain-list goal-list" role="list">
-        {goals.map(({ number, title, graphic }) => (
-          <li>
-            <a href={'https://sdgs.un.org/goals/goal' + number}>
-              <img src={graphic.src} alt="" width="112" height="112" loading="lazy" decoding="async" />
-              <span>SDG {number} – {title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p>Through community partnerships and practical action, we strive to create meaningful and lasting change.</p>
-      <p class="sdg-credit">The content of this publication has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States. <a href="https://sdgs.un.org/goals">United Nations Sustainable Development Goals</a></p>
-    </div>
-  </section>
 </Site>
 
 
@@ -70,22 +43,4 @@ const description = 'At Ukupela Foundation, we turn compassion into practical ac
     max-width: none;
     margin-top: 0;
   }
-
-  .goal-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(.55rem, 2vw, 1.25rem);
-    margin-block: 1.5rem;
-  }
-
-  .goal-list a { display: grid; gap: .5rem; }
-
-  .goal-list img {
-    display: block;
-    width: min(100%, 7rem);
-    height: auto;
-  }
-
-  .goal-list span, .sdg-credit { font-size: .875rem; }
-  .sdg-credit { color: var(--muted); }
 </style>
