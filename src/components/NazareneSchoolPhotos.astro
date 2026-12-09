@@ -13,15 +13,14 @@ const photos = [
     src: newClassroom,
     alt: 'The new permanent classroom block with a blue roof',
     caption: 'The new classroom block gives pupils a permanent place to learn.',
-    credit: 'Photo digitally straightened using AI.',
   },
 ];
 ---
 <div class="school-photos" role="group" aria-label="The original school and new classroom block">
-  {photos.map(({ src, alt, caption, credit }) => (
+  {photos.map(({ src, alt, caption }) => (
     <figure>
       <Image src={src} alt={alt} format="webp" widths={[480, 800, 1200, 1600]} sizes="(max-width: 640px) 91vw, (max-width: 1388px) 45vw, 39rem" loading="eager" decoding="async" />
-      <figcaption>{caption}{credit && <small>{credit}</small>}</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   ))}
 </div>
@@ -43,11 +42,6 @@ const photos = [
     margin-top: .55rem;
     color: var(--muted);
     font-size: .9rem;
-  }
-
-  small {
-    display: block;
-    margin-top: .15rem;
   }
 
   @media (max-width: 640px) {
