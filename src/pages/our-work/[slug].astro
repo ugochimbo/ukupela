@@ -1,6 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
 import NazareneRoadmap from '../../components/NazareneRoadmap.astro';
+import NazareneSchoolPhotos from '../../components/NazareneSchoolPhotos.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
 import { base, projects, type Project } from '../../data/site';
 
@@ -8,6 +9,7 @@ export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props as { project: Project };
+const isNazarene = project.slug === 'nazarene-community-school';
 ---
 <Site title={project.title} description={project.summary} section="our-work/">
   <article class="wrap project-story">
@@ -18,12 +20,12 @@ const { project } = Astro.props as { project: Project };
       <p class="lede">{project.summary}</p>
       <p class="location">{project.location}</p>
     </header>
-    {project.image && <figure class="story-figure"><ProjectImage image={project.image} eager /></figure>}
+    {isNazarene ? <NazareneSchoolPhotos /> : project.image && <figure class="story-figure"><ProjectImage image={project.image} eager /></figure>}
     {project.story.length > 0 && (
       <div class="prose story-body">
         {project.story.map(({ heading, text }) => <section><h2>{heading}</h2><p>{text}</p></section>)}
       </div>
     )}
-    {project.slug === 'nazarene-community-school' && <NazareneRoadmap />}
+    {isNazarene && <NazareneRoadmap />}
   </article>
 </Site>

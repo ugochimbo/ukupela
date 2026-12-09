@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import originalSchool from '../assets/nazarene-school/original-school.webp';
+import newClassroom from '../assets/nazarene-school/new-classroom.webp';
+
+const photos = [
+  {
+    src: originalSchool,
+    alt: 'The original school building with damaged walls and roof',
+    caption: 'The original school building still stands.',
+  },
+  {
+    src: newClassroom,
+    alt: 'The new permanent classroom block with a blue roof',
+    caption: 'The new classroom block gives pupils a permanent place to learn.',
+    credit: 'Photo digitally straightened using AI.',
+  },
+];
+---
+<div class="school-photos" role="group" aria-label="The original school and new classroom block">
+  {photos.map(({ src, alt, caption, credit }) => (
+    <figure>
+      <Image src={src} alt={alt} format="webp" widths={[480, 800, 1200, 1600]} sizes="(max-width: 640px) 91vw, (max-width: 1388px) 45vw, 39rem" loading="eager" decoding="async" />
+      <figcaption>{caption}{credit && <small>{credit}</small>}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .school-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.85rem, 2vw, 1.5rem);
+    margin-top: 2rem;
+  }
+
+  img {
+    aspect-ratio: 2 / 1;
+    border-radius: .4rem;
+  }
+
+  figcaption {
+    margin-top: .55rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  small {
+    display: block;
+    margin-top: .15rem;
+  }
+
+  @media (max-width: 640px) {
+    .school-photos { grid-template-columns: 1fr; }
+  }
+</style>
