@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import assessment from '../assets/nazarene-roadmap/site-assessment.webp';
+import communityVisit from '../assets/nazarene-roadmap/community-site-visit.webp';
 import tower from '../assets/nazarene-roadmap/water-tower.webp';
 import solar from '../assets/nazarene-roadmap/solar-pump.webp';
 import classroom from '../assets/nazarene-roadmap/classroom-block.webp';
@@ -44,6 +45,7 @@ export const nazareneRoadmap: Phase[] = [
         'This visit laid the groundwork for the school’s long-term development.',
       ],
       photo: { src: assessment, alt: 'A group walks the school site beside shallow trenches', caption: 'Initial site assessment and community engagement, 2024.' },
+      secondaryPhoto: { src: communityVisit, alt: 'Community members gather beside foundation trenches at the school site', caption: 'Community members at the Nazarene school site, 2024.' },
     }],
   },
   {
