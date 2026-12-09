@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import ProjectImage from '../components/ProjectImage.astro';
+import HomeBoard from '../components/HomeBoard.astro';
 import { base, projects } from '../data/site';
 
 const [school, hospital] = projects;
@@ -62,6 +63,8 @@ const mission = 'We work with local partners in Zambia to expand children’s ac
       ))}
     </div>
   </section>
+
+  <HomeBoard />
 
   <section class="participate wrap" aria-labelledby="participate-title">
     <div><h2 id="participate-title">Work with us</h2><p>Become a member, volunteer in Germany or Zambia, or propose a project.</p></div>
