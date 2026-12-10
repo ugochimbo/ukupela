@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import { base, email, navigation } from '../data/site';
+import { bankDetails, base, email, navigation } from '../data/site';
 import Header from '../components/Header.astro';
 import Wordmark from '../components/Wordmark.astro';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -45,9 +45,9 @@ const isDevelopment = Astro.site?.hostname !== 'ukupela-foundation.org';
         <div>
           <h2>Bank details</h2>
           <ul>
-            <li>Ukupela Foundation e.V.</li>
-            <li>Commerzbank AG</li>
-            <li>IBAN: DE97 3804 0007 0332 6766 00</li>
+            <li>{bankDetails.accountHolder}</li>
+            <li>{bankDetails.bank}</li>
+            <li>IBAN: {bankDetails.iban}</li>
           </ul>
         </div>
       </div>

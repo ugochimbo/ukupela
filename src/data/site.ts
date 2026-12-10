@@ -3,6 +3,11 @@ export const email = 'info@ukupela-foundation.org';
 export const phone = '+49 177 7362156';
 export const phoneHref = 'tel:+491777362156';
 export const donationUrl = 'https://www.paypal.com/donate?campaign_id=Q7D92XRPEK49N';
+export const bankDetails = {
+  accountHolder: 'Ukupela Foundation e.V.',
+  bank: 'Commerzbank AG',
+  iban: 'DE97 3804 0007 0332 6766 00',
+};
 
 export const navigation = [
   { path: 'our-work/', label: 'Our work' },
