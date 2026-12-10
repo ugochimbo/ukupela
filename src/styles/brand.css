@@ -11,6 +11,7 @@
 
   /* Shared roles */
   --surface: var(--brand-white);
+  --surface-warm: color-mix(in srgb, var(--brand-sand) 16%, var(--surface));
   --surface-selected: var(--brand-sand);
   --ink: var(--brand-black);
   --muted: var(--brand-umber);
@@ -22,6 +23,7 @@
   --inverse-surface: var(--brand-teal);
   --inverse-text: var(--brand-white);
   --inverse-muted: var(--brand-sand);
+  --inverse-accent: var(--brand-amber);
   --action: var(--brand-teal);
   --action-text: var(--brand-white);
   --action-hover: var(--brand-umber);
