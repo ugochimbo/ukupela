@@ -65,7 +65,7 @@ const description = 'Ukupela means “to give.” We are a registered associatio
     <h2 id="about-board-title">Our board</h2>
     <PortraitGrid members={boardMembers} />
   </section>
-  <section class="wrap section split" aria-labelledby="zambia-team-title">
+  <section class="wrap section split zambia-team" aria-labelledby="zambia-team-title">
     <h2 id="zambia-team-title">Zambia Operation Team</h2>
     <PortraitGrid members={zambiaTeam} />
   </section>
@@ -96,6 +96,8 @@ const description = 'Ukupela means “to give.” We are a registered associatio
 </Site>
 
 <style>
+  .zambia-team { padding-block-start: clamp(1.35rem, 4.5vw, 3.7rem); }
+
   :global(main):has(.member-photos) {
     --board-row-width: 44.2rem;
   }
