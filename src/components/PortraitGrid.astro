@@ -1,22 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import caroline from '../assets/board/caroline-chair.webp';
-import abigail from '../assets/board/abigail-vice-chair.webp';
-import tissah from '../assets/board/tissah-secretary.webp';
+interface Props {
+  members: { name: string; role?: string; photo?: ImageMetadata }[];
+}
 
-type BoardMember = {
-  name: string;
-  role: string;
-  photo?: ImageMetadata;
-};
-
-const members: BoardMember[] = [
-  { name: 'Caroline Ejikeme', role: 'Chairperson', photo: caroline },
-  { name: 'Abigail Gasse', role: 'Vice Chairperson', photo: abigail },
-  { name: 'Burcu Laser', role: 'Treasurer' },
-  { name: 'Tissah Kombe', role: 'Secretary', photo: tissah },
-];
+const { members } = Astro.props;
 ---
 
 <ul class="plain-list people board-grid" role="list">
@@ -27,7 +16,7 @@ const members: BoardMember[] = [
           class="board-portrait"
           src={photo}
           alt=""
-          widths={[240, 400, 576]}
+          widths={[240, 400, 576].filter((width) => width <= photo.width)}
           sizes="10rem"
           format="webp"
           quality={95}
@@ -36,7 +25,7 @@ const members: BoardMember[] = [
         <div class="board-portrait board-placeholder" aria-hidden="true"></div>
       )}
       <strong>{name}</strong>
-      <span>{role}</span>
+      {role && <span>{role}</span>}
     </li>
   ))}
 </ul>

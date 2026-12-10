@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import PageHeading from '../../components/PageHeading.astro';
-import BoardPortraits from '../../components/BoardPortraits.astro';
+import PortraitGrid from '../../components/PortraitGrid.astro';
 import { base, sponsors } from '../../data/site';
 
 import eventStand from '../../assets/community/ukupela-event-01.webp';
@@ -16,6 +16,26 @@ const goals = [
   { number: 3, title: 'Good Health and Well-being', graphic: goal3 },
   { number: 4, title: 'Quality Education', graphic: goal4 },
   { number: 10, title: 'Reduced Inequalities', graphic: goal10 },
+];
+
+import caroline from '../../assets/board/caroline-chair.webp';
+import abigail from '../../assets/board/abigail-vice-chair.webp';
+import tissah from '../../assets/board/tissah-secretary.webp';
+import ricky from '../../assets/zambia-team/Ricky_Nkonde.webp';
+import cynthia from '../../assets/zambia-team/Cynthia_Zimba.webp';
+import sepiso from '../../assets/zambia-team/Sepiso_Zimba.webp';
+
+const boardMembers = [
+  { name: 'Caroline Ejikeme', role: 'Chairperson', photo: caroline },
+  { name: 'Abigail Gasse', role: 'Vice Chairperson', photo: abigail },
+  { name: 'Burcu Laser', role: 'Treasurer' },
+  { name: 'Tissah Kombe', role: 'Secretary', photo: tissah },
+];
+
+const zambiaTeam = [
+  { name: 'Ricky Nkonde', photo: ricky },
+  { name: 'Cynthia Zimba', photo: cynthia },
+  { name: 'Sepiso Zimba', photo: sepiso },
 ];
 
 const memberPhotos = [
@@ -43,7 +63,11 @@ const description = 'Ukupela means “to give.” We are a registered associatio
   </div>
   <section class="wrap section split rule" aria-labelledby="about-board-title">
     <h2 id="about-board-title">Our board</h2>
-    <BoardPortraits />
+    <PortraitGrid members={boardMembers} />
+  </section>
+  <section class="wrap section split rule" aria-labelledby="zambia-team-title">
+    <h2 id="zambia-team-title">Zambia Operation Team</h2>
+    <PortraitGrid members={zambiaTeam} />
   </section>
   <section class="wrap section split rule">
     <div><h2>Our sponsors</h2><p>Thank you to the organisations that support our work.</p></div>
