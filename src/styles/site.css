@@ -50,7 +50,7 @@ address { font-style: normal; }
 .button-giving { background: var(--giving); color: var(--giving-text); border-color: var(--accent); }
 .button-giving:hover { background: var(--giving-hover); }
 .hero-photo { min-width: 0; overflow: hidden; border-radius: .75rem; }
-.hero-photo img { aspect-ratio: 1.64; object-position: center; }
+.hero-photo img { aspect-ratio: 1.64; object-position: center 80%; }
 
 .focus-band { background: var(--inverse-surface); color: var(--inverse-text); padding-block: clamp(2rem, 5vw, 4rem); }
 .focus-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr); gap: 2rem; }
