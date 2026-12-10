@@ -5,7 +5,9 @@ import Site from '../layouts/Site.astro';
 import ProjectImage from '../components/ProjectImage.astro';
 import { base, projects } from '../data/site';
 
-const [school, hospital] = projects;
+const featuredProjects = projects.filter(({ slug }) =>
+  slug === 'nazarene-community-school' || slug === 'liteta-district-hospital'
+);
 const mission = 'We work with local partners in Zambia to expand children’s access to education, healthcare and social support.';
 ---
 <Site description={mission}>
@@ -50,7 +52,7 @@ const mission = 'We work with local partners in Zambia to expand children’s ac
       <a class="text-link" href={base + 'our-work/'}>See all projects <span aria-hidden="true">→</span></a>
     </div>
     <div class="story-grid">
-      {[school, hospital].map((project) => (
+      {featuredProjects.map((project) => (
         <article class="story-card">
           {project.image && <ProjectImage image={project.image} />}
           <div class="story-copy">

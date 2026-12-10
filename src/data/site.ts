@@ -42,6 +42,19 @@ export const projects: Project[] = [
     story: [],
   },
   {
+    slug: 'combat-cholera-campaign',
+    title: 'Combat Cholera Campaign',
+    area: 'Healthcare',
+    period: '2024',
+    location: 'Chainda Health Center, Lusaka, Zambia',
+    summary: 'Chlorine supplies and community outreach to support cholera prevention in Chainda.',
+    image: { file: 'combat-cholera-campaign.webp', alt: 'Cases of bottled chlorine for the cholera prevention campaign at Chainda Health Center', width: 604, height: 696 },
+    story: [
+      { heading: 'Supplies for Chainda Health Center', text: 'In March 2024, Ukupela procured 192 cases of chlorine from Trade Kings, each containing twelve 250 ml bottles. Ukupela’s Zambia team delivered the supplies to Chainda Health Center in Lusaka.' },
+      { heading: 'Community outreach and prevention', text: 'Clinic staff and volunteers distributed the chlorine to the community. Health specialists explained how to use it and how water treatment helps prevent cholera.' },
+    ],
+  },
+  {
     slug: 'liteta-district-hospital',
     title: 'Liteta District Hospital',
     area: 'Healthcare',
@@ -52,6 +65,19 @@ export const projects: Project[] = [
     story: [
       { heading: 'Practical improvements to the ward', text: 'Ukupela contributed mattresses and cabinets, helped repair the bathtub, and repainted walls in the children’s ward. Blocked pipes had left the ward without running water.' },
       { heading: 'Working with local partners', text: 'The foundation’s project report credits Mr Nkonde with taking action on a wider renovation. The updated ward had running water, working toilets, a reception area for nurses and a kitchen area to prepare and store food.' },
+    ],
+  },
+  {
+    slug: 'blood-drive-donation',
+    title: 'Blood Drive Donation',
+    area: 'Healthcare',
+    period: '2022',
+    location: 'Levy Mall, Lusaka, Zambia',
+    summary: 'A blood donation drive at Levy Mall in partnership with the Zambia National Blood Transfusion Service (ZNBTS).',
+    image: { file: 'blood-drive-donation.webp', alt: 'Ukupela volunteers outside Levy Mall during the blood donation drive', width: 568, height: 432 },
+    story: [
+      { heading: 'A blood drive at Levy Mall', text: 'On 22 October 2022, Ukupela Foundation worked with the Zambia National Blood Transfusion Service (ZNBTS) and Levy Mall to host a blood donation drive in Lusaka. Levy Mall provided the venue, and a group of science students helped with the event.' },
+      { heading: '22 people donated blood', text: 'Ukupela’s event report recorded 22 donations over four to five hours. Donors were offered health screening and refreshments after donating.' },
     ],
   },
   {
