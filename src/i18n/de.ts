@@ -17,7 +17,7 @@ export const german: Readonly<Record<string, string>> = {
   "Germany": "Deutschland",
   "Social media": "Soziale Medien",
   "In Our Youth Lies The Future": "In unserer Jugend liegt die Zukunft",
-  "In Our Youth": "In unserer Jugend",
+  "In Our Youth": "In Unsere Jugend",
   "Lies The Future": "liegt die Zukunft",
   "Explore our work": "Unsere Arbeit entdecken",
   "Education": "Bildung",

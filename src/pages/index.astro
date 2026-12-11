@@ -15,7 +15,7 @@ const mission = t("We work with local partners in Zambia to expand children’s 
 ---
 <Site description={mission}>
   <section class="hero wrap" aria-labelledby="home-title">
-    <div class="hero-copy">
+    <div class:list={["hero-copy", { "hero-copy-de": lang === "de" }]}>
       <p class="eyebrow">Ukupela Foundation e.V.</p>
       <h1 id="home-title">{t("In Our Youth")} <span>{t("Lies The Future")}</span></h1>
       <p class="lede">{mission}</p>
@@ -73,3 +73,11 @@ const mission = t("We work with local partners in Zambia to expand children’s 
     <a class="button" href={pageBase + 'get-involved/'}>{t("Ways to get involved")} <span aria-hidden="true">→</span></a>
   </section>
 </Site>
+
+<style>
+  .hero-copy-de { container-type: inline-size; }
+  .hero-copy-de h1 {
+    font-size: min(6rem, 9.5cqi);
+    white-space: nowrap;
+  }
+</style>
