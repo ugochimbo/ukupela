@@ -2,6 +2,7 @@
 
 :root {
   color-scheme: light;
+  --page-title-size: clamp(3rem, 5.85vw, 6rem);
   --serif: Georgia, 'Times New Roman', serif;
   font-family: system-ui, sans-serif;
   color: var(--ink);
@@ -16,7 +17,7 @@ main { flex: 1; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 h1, h2, h3 { line-height: 1.06; }
 h1, h2 { color: var(--heading); font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; }
-h1 { font-size: clamp(3rem, 8vw, 7.5rem); overflow-wrap: anywhere; }
+h1 { font-size: var(--page-title-size); overflow-wrap: anywhere; }
 h2 { font-size: clamp(2.15rem, 4vw, 4.1rem); }
 a { color: inherit; text-underline-offset: .22em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
@@ -54,9 +55,9 @@ address { font-style: normal; }
   clip-path: inset(0 -100vmax);
 }
 
-.hero-copy { display: grid; justify-items: start; gap: clamp(1rem, 2vw, 1.55rem); }
+.hero-copy { container-type: inline-size; display: grid; justify-items: start; gap: clamp(1rem, 2vw, 1.55rem); }
 .hero-copy .eyebrow { color: var(--link); }
-.hero h1 { font-size: clamp(3rem, 5.85vw, 6rem); letter-spacing: -.06em; line-height: .96; }
+.hero h1 { font-size: min(var(--page-title-size), 10.5cqi); letter-spacing: -.06em; line-height: .96; }
 .hero h1 span { display: block; }
 .button-giving { background: var(--giving); color: var(--giving-text); border-color: var(--accent); }
 .button-giving:hover { background: var(--giving-hover); }
@@ -116,7 +117,6 @@ dt { font-weight: 700; }
 .project-story { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
 .story-heading { display: grid; gap: .9rem; }
 .story-heading .eyebrow { margin-top: 1rem; color: var(--link); }
-.story-heading h1 { font-size: clamp(2.9rem, 7vw, 6rem); }
 .location { color: var(--muted); font-size: .9rem; }
 .story-figure { margin-top: 2rem; max-width: 59rem; }
 .story-figure img { max-height: 34rem; object-position: center; border-radius: .4rem; }
@@ -145,7 +145,6 @@ dt { font-weight: 700; }
 
 @media (max-width: 800px) {
   .hero, .focus-layout { grid-template-columns: 1fr; }
-  .hero h1 { font-size: clamp(2.75rem, 9.5vw, 5.8rem); }
 }
 
 @media (max-width: 600px) {
