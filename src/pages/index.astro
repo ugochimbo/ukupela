@@ -1,30 +1,33 @@
 ---
+import { languageFor } from '../i18n';
 import { Image } from 'astro:assets';
 import schoolChildren from '../assets/home/school-children.webp';
 import Site from '../layouts/Site.astro';
 import ProjectImage from '../components/ProjectImage.astro';
-import { base, projects } from '../data/site';
+import { projects } from '../data/site';
+
+const { lang, t, pageBase } = languageFor(Astro.url.pathname);
 
 const featuredProjects = projects.filter(({ slug }) =>
   slug === 'nazarene-community-school' || slug === 'liteta-district-hospital'
 );
-const mission = 'We work with local partners in Zambia to expand children’s access to education, healthcare and social support.';
+const mission = t("We work with local partners in Zambia to expand children’s access to education, healthcare and social support.");
 ---
 <Site description={mission}>
   <section class="hero wrap" aria-labelledby="home-title">
     <div class="hero-copy">
       <p class="eyebrow">Ukupela Foundation e.V.</p>
-      <h1 id="home-title">In Our Youth <span>Lies The Future</span></h1>
+      <h1 id="home-title">{t("In Our Youth")} <span>{t("Lies The Future")}</span></h1>
       <p class="lede">{mission}</p>
       <div class="actions">
-        <a class="button" href={base + 'our-work/'}>Explore our work <span aria-hidden="true">→</span></a>
-        <a class="text-link" href={base + 'get-involved/'}>Get involved</a>
+        <a class="button" href={pageBase + 'our-work/'}>{t("Explore our work")} <span aria-hidden="true">→</span></a>
+        <a class="text-link" href={pageBase + 'get-involved/'}>{t("Get involved")}</a>
       </div>
     </div>
     <div class="hero-photo">
       <Image
         src={schoolChildren}
-        alt="Pupils walking across the grounds near the original Nazarene Community School building"
+        alt={t("Pupils walking across the grounds near the original Nazarene Community School building")}
         widths={[480, 800, 1200, 1600]}
         sizes="(max-width: 800px) 91vw, 42rem"
         format="webp"
@@ -37,28 +40,28 @@ const mission = 'We work with local partners in Zambia to expand children’s ac
 
   <section class="focus-band" aria-labelledby="focus-title">
     <div class="wrap focus-layout">
-      <h2 id="focus-title">Where we work<br />with local partners</h2>
+      <h2 id="focus-title">{lang === 'de' ? t("Where we work with local partners") : <>Where we work<br />with local partners</>}</h2>
       <dl>
-        <div><dt>Education</dt><dd>Classrooms, learning materials and safe water.</dd></div>
-        <div><dt>Healthcare</dt><dd>Practical improvements to spaces where children receive care.</dd></div>
-        <div><dt>Social support</dt><dd>Working with organisations that support children and young people.</dd></div>
+        <div><dt>{t("Education")}</dt><dd>{t("Classrooms, learning materials and safe water.")}</dd></div>
+        <div><dt>{t("Healthcare")}</dt><dd>{t("Practical improvements to spaces where children receive care.")}</dd></div>
+        <div><dt>{t("Social support")}</dt><dd>{t("Working with organisations that support children and young people.")}</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="section wrap" aria-labelledby="stories-title">
     <div class="section-head">
-      <h2 id="stories-title">From the projects</h2>
-      <a class="text-link" href={base + 'our-work/'}>See all projects <span aria-hidden="true">→</span></a>
+      <h2 id="stories-title">{t("From the projects")}</h2>
+      <a class="text-link" href={pageBase + 'our-work/'}>{t("See all projects")} <span aria-hidden="true">→</span></a>
     </div>
     <div class="story-grid">
       {featuredProjects.map((project) => (
         <article class="story-card">
           {project.image && <ProjectImage image={project.image} />}
           <div class="story-copy">
-            <p class="eyebrow">{project.area}</p>
-            <h3><a href={base + 'our-work/' + project.slug + '/'}>{project.title} <span aria-hidden="true">↗</span></a></h3>
-            <p>{project.summary}</p>
+            <p class="eyebrow">{t(project.area)}</p>
+            <h3><a href={pageBase + 'our-work/' + project.slug + '/'}>{t(project.title)} <span aria-hidden="true">↗</span></a></h3>
+            <p>{t(project.summary)}</p>
           </div>
         </article>
       ))}
@@ -66,7 +69,7 @@ const mission = 'We work with local partners in Zambia to expand children’s ac
   </section>
 
   <section class="participate wrap" aria-labelledby="participate-title">
-    <div><h2 id="participate-title">Work with us</h2><p>Become a member, volunteer in Germany or Zambia, or propose a project.</p></div>
-    <a class="button" href={base + 'get-involved/'}>Ways to get involved <span aria-hidden="true">→</span></a>
+    <div><h2 id="participate-title">{t("Work with us")}</h2><p>{t("Become a member, volunteer in Germany or Zambia, or propose a project.")}</p></div>
+    <a class="button" href={pageBase + 'get-involved/'}>{t("Ways to get involved")} <span aria-hidden="true">→</span></a>
   </section>
 </Site>

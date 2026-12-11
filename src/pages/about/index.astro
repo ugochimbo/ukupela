@@ -1,9 +1,10 @@
 ---
+import { languageFor } from '../../i18n';
 import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import PortraitGrid from '../../components/PortraitGrid.astro';
-import { base, sponsors } from '../../data/site';
+import { sponsors } from '../../data/site';
 
 import eventStand from '../../assets/community/ukupela-event-01.webp';
 import groupGathering from '../../assets/community/ukupela-event-02.webp';
@@ -25,6 +26,8 @@ import ricky from '../../assets/zambia-team/Ricky_Nkonde.webp';
 import cynthia from '../../assets/zambia-team/Cynthia_Zimba.webp';
 import sepiso from '../../assets/zambia-team/Sepiso_Zimba.webp';
 
+const { t, pageBase } = languageFor(Astro.url.pathname);
+
 const boardMembers = [
   { name: 'Caroline Ejikeme', role: 'Chairperson', photo: caroline },
   { name: 'Abigail Gasse', role: 'Vice Chairperson', photo: abigail },
@@ -43,54 +46,54 @@ const memberPhotos = [
   { image: groupGathering, alt: 'Ukupela members posing together at an indoor gathering', sizes: '(max-width: 36rem) min(91vw, 23rem), min(45vw, 39rem)' },
 ];
 
-const description = 'Ukupela means “to give.” We are a registered association in Germany working alongside local partners in Zambia.';
+const description = t("Ukupela means “to give.” We are a registered association in Germany working alongside local partners in Zambia.");
 ---
-<Site title="About" description={description} section="about/">
-  <PageHeading title="About Ukupela" description={description}>
+<Site title={t("About")} description={description} section="about/">
+  <PageHeading title={t("About Ukupela")} description={description}>
     <div class="member-photos">
       {memberPhotos.map(({ image, alt, sizes }) => (
-        <Image src={image} alt={alt} widths={[360, 560, 760, 1120, 1280, 1600]} sizes={sizes} format="webp" quality={96} />
+        <Image src={image} alt={t(alt)} widths={[360, 560, 760, 1120, 1280, 1600]} sizes={sizes} format="webp" quality={96} />
       ))}
     </div>
   </PageHeading>
   <div class="wrap section split">
-    <h2>Our mission</h2>
+    <h2>{t("Our mission")}</h2>
     <div class="prose">
-      <p>We work to expand opportunities for children in Zambia through education, healthcare and social support. Our projects grow out of conversations with the people who know their communities best.</p>
-      <p>This includes helping schools access clean water and improved classrooms, enhancing facilities in children’s wards, and partnering with community organisations to provide essential supplies and support.</p>
-      <a class="text-link" href={base + 'our-work/'}>Explore our work <span aria-hidden="true">→</span></a>
+      <p>{t("We work to expand opportunities for children in Zambia through education, healthcare and social support. Our projects grow out of conversations with the people who know their communities best.")}</p>
+      <p>{t("This includes helping schools access clean water and improved classrooms, enhancing facilities in children’s wards, and partnering with community organisations to provide essential supplies and support.")}</p>
+      <a class="text-link" href={pageBase + 'our-work/'}>{t("Explore our work")} <span aria-hidden="true">→</span></a>
     </div>
   </div>
   <section class="wrap section split rule" aria-labelledby="about-board-title">
-    <h2 id="about-board-title">Our board</h2>
-    <PortraitGrid members={boardMembers} />
+    <h2 id="about-board-title">{t("Our board")}</h2>
+    <PortraitGrid members={boardMembers.map((member) => ({ ...member, role: t(member.role) }))} />
   </section>
   <section class="wrap section split zambia-team" aria-labelledby="zambia-team-title">
-    <h2 id="zambia-team-title">Zambia Operation Team</h2>
+    <h2 id="zambia-team-title">{t("Zambia Operation Team")}</h2>
     <PortraitGrid members={zambiaTeam} />
   </section>
   <section class="wrap section split rule">
-    <div><h2>Our sponsors</h2><p>Thank you to the organisations that support our work.</p></div>
+    <div><h2>{t("Our sponsors")}</h2><p>{t("Thank you to the organisations that support our work.")}</p></div>
     <ul class="plain-list people">
       {sponsors.map(({ name, url }) => <li><a href={url}>{name} <span aria-hidden="true">↗</span></a></li>)}
     </ul>
   </section>
   <section class="wrap section split rule" aria-labelledby="sdg-title">
-    <h2 id="sdg-title">Our Commitment to Sustainable Development</h2>
+    <h2 id="sdg-title">{t("Our Commitment to Sustainable Development")}</h2>
     <div class="prose">
-      <p>Our work contributes to the United Nations Sustainable Development Goals (SDGs), reflecting our commitment to a healthier, more inclusive and equitable future for children in Zambia.</p>
+      <p>{t("Our work contributes to the United Nations Sustainable Development Goals (SDGs), reflecting our commitment to a healthier, more inclusive and equitable future for children in Zambia.")}</p>
       <ul class="plain-list goal-list" role="list">
         {goals.map(({ number, title, graphic }) => (
           <li>
             <a href={'https://sdgs.un.org/goals/goal' + number}>
               <img src={graphic.src} alt="" width="112" height="112" loading="lazy" decoding="async" />
-              <span>SDG {number} – {title}</span>
+              <span>SDG {number} – {t(title)}</span>
             </a>
           </li>
         ))}
       </ul>
-      <p>Through community partnerships and practical action, we strive to create meaningful and lasting change.</p>
-      <p class="sdg-credit">The content of this publication has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States. <a href="https://sdgs.un.org/goals">United Nations Sustainable Development Goals</a></p>
+      <p>{t("Through community partnerships and practical action, we strive to create meaningful and lasting change.")}</p>
+      <p class="sdg-credit">{t("The content of this publication has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States.")} <a href="https://sdgs.un.org/goals">{t("United Nations Sustainable Development Goals")}</a></p>
     </div>
   </section>
 </Site>

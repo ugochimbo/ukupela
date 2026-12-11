@@ -1,22 +1,25 @@
 ---
+import { languageFor } from '../../i18n';
 import Site from '../../layouts/Site.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import { email, phone, phoneHref } from '../../data/site';
 
-const description = 'Registration and contact details for Ukupela Foundation e.V.';
+const { t } = languageFor(Astro.url.pathname);
+
+const description = t("Registration and contact details for Ukupela Foundation e.V.");
 ---
-<Site title="Legal notice" description={description}>
-  <PageHeading title="Legal notice" description={description} />
+<Site title={t("Legal notice")} description={description}>
+  <PageHeading title={t("Legal notice")} description={description} />
   <section class="wrap section split">
     <div>
       <h2>Ukupela Foundation e.V.</h2>
-      <address>c/o Caroline Gasse<br />Blumenstraße 6<br />53757 Sankt Augustin<br />Germany</address>
+      <address>c/o Caroline Gasse<br />Blumenstraße 6<br />53757 Sankt Augustin<br />{t("Germany")}</address>
       <p><a href={'mailto:' + email}>{email}</a><br /><a href={phoneHref}>{phone}</a></p>
     </div>
     <dl class="facts">
-      <div><dt>Registration court</dt><dd>Amtsgericht Siegburg</dd></div>
-      <div><dt>Registration number</dt><dd>VR 3776</dd></div>
-      <div><dt>Represented by</dt><dd>Caroline Gasse, Chairperson</dd></div>
+      <div><dt>{t("Registration court")}</dt><dd>Amtsgericht Siegburg</dd></div>
+      <div><dt>{t("Registration number")}</dt><dd>VR 3776</dd></div>
+      <div><dt>{t("Represented by")}</dt><dd>{t("Caroline Gasse, Chairperson")}</dd></div>
     </dl>
   </section>
 </Site>

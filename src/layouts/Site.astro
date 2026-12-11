@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
-import { bankDetails, base, email, navigation } from '../data/site';
+import { languageFor } from '../i18n';
+import { bankDetails, email, navigation } from '../data/site';
 import Header from '../components/Header.astro';
 import Wordmark from '../components/Wordmark.astro';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -11,39 +12,42 @@ interface Props {
   section?: string;
 }
 const { title, description, section } = Astro.props;
-const pageTitle = title ? title + ' | Ukupela Foundation' : 'Ukupela Foundation | In Our Youth Lies The Future';
+const { lang, t, pageBase, englishUrl, germanUrl } = languageFor(Astro.url.pathname);
+const pageTitle = title ? title + ' | Ukupela Foundation' : 'Ukupela Foundation | ' + t('In Our Youth Lies The Future');
 const isDevelopment = Astro.site?.hostname !== 'ukupela-foundation.org';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {isDevelopment && <meta name="robots" content="noindex" />}
     <title>{pageTitle}</title>
+    <link rel="alternate" hreflang="en" href={new URL(englishUrl, Astro.site ?? Astro.url)} />
+    <link rel="alternate" hreflang="de" href={new URL(germanUrl, Astro.site ?? Astro.url)} />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t("Skip to content")}</a>
     <Header section={section} />
     <main id="main"><slot /></main>
     <footer class="footer">
       <div class="wrap footer-main">
         <div>
           <Wordmark />
-          <p>Ukupela Foundation e.V.<br />Sankt Augustin, Germany</p>
+          <p>Ukupela Foundation e.V.<br />Sankt Augustin, {t("Germany")}</p>
         </div>
         <div>
-          <h2>Explore</h2>
-          <ul>{navigation.slice(0, 3).map(({ path, label }) => <li><a href={base + path}>{label}</a></li>)}</ul>
+          <h2>{t("Explore")}</h2>
+          <ul>{navigation.slice(0, 3).map(({ path, label }) => <li><a href={pageBase + path}>{t(label)}</a></li>)}</ul>
         </div>
         <div>
-          <h2>Get in touch</h2>
-          <ul><li><a href={base + 'contact/'}>Contact us</a></li><li><a href={'mailto:' + email}>{email}</a></li></ul>
+          <h2>{t("Get in touch")}</h2>
+          <ul><li><a href={pageBase + 'contact/'}>{t('Contact us')}</a></li><li><a href={'mailto:' + email}>{email}</a></li></ul>
           <SocialLinks />
         </div>
         <div>
-          <h2>Bank details</h2>
+          <h2>{t("Bank details")}</h2>
           <ul>
             <li>{bankDetails.accountHolder}</li>
             <li>{bankDetails.bank}</li>
@@ -53,8 +57,8 @@ const isDevelopment = Astro.site?.hostname !== 'ukupela-foundation.org';
       </div>
       <div class="wrap footer-legal">
         <span>© {new Date().getUTCFullYear()} Ukupela Foundation e.V.</span>
-        <a href={base + 'impressum/'}>Legal notice</a>
-        <a href={base + 'privacy/'}>Privacy</a>
+        <a href={pageBase + 'impressum/'}>{t('Legal notice')}</a>
+        <a href={pageBase + 'privacy/'}>{t('Privacy')}</a>
       </div>
     </footer>
   </body>

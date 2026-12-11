@@ -1,28 +1,34 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { base, navigation } from '../data/site';
+import { navigation } from '../data/site';
+import { languageFor } from '../i18n';
 
 interface Props { section?: string }
 const { section } = Astro.props;
+const { lang, t, pageBase, englishUrl, germanUrl } = languageFor(Astro.url.pathname);
 const links = navigation.filter(({ path }) => path !== 'donate/');
 const donate = navigation.find(({ path }) => path === 'donate/')!;
-const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (base + path).replace(/\/$/, '');
+const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (pageBase + path).replace(/\/$/, '');
 ---
 <header class="site-header" data-site-header>
   <div class="header-inner wrap">
     <Wordmark />
-    <nav id="primary-navigation" class="primary-nav" aria-label="Main navigation">
+    <nav id="primary-navigation" class="primary-nav" aria-label={t("Main navigation")}>
       {links.map(({ path, label }) => (
-        <a class:list={[section === path && 'active']} href={base + path} aria-current={isCurrent(path) ? 'page' : undefined}>{label}</a>
+        <a class:list={[section === path && 'active']} href={pageBase + path} aria-current={isCurrent(path) ? 'page' : undefined}>{t(label)}</a>
       ))}
     </nav>
     <div class="header-actions">
+      <nav class="language-switch" aria-label={lang === 'de' ? 'Sprache' : 'Language'}>
+        <a href={englishUrl} hreflang="en" lang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+        <a href={germanUrl} hreflang="de" lang="de" aria-label="Deutsch" aria-current={lang === 'de' ? 'page' : undefined}>DE</a>
+      </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
         <span class="menu-icon" aria-hidden="true"></span>
-        Menu
+        <span class="menu-label">{t("Menu")}</span>
       </button>
-      <a class="donate button button-giving" href={base + donate.path} aria-current={isCurrent(donate.path) ? 'page' : undefined}>
-        {donate.label} <span aria-hidden="true">↗</span>
+      <a class="donate button button-giving" href={pageBase + donate.path} aria-current={isCurrent(donate.path) ? 'page' : undefined}>
+        {t(donate.label)} <span aria-hidden="true">↗</span>
       </a>
     </div>
   </div>
@@ -34,7 +40,7 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
   const nav = header?.querySelector<HTMLElement>('#primary-navigation');
 
   if (header && toggle && nav) {
-    const mobile = window.matchMedia('(max-width: 760px)');
+    const mobile = window.matchMedia('(max-width: 940px)');
 
     const closeMenu = () => {
       toggle.setAttribute('aria-expanded', 'false');
@@ -124,6 +130,26 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
     gap: .5rem;
   }
 
+  .language-switch {
+    display: flex;
+    align-items: center;
+    color: var(--heading);
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .language-switch a {
+    display: grid;
+    min-width: 1.65rem;
+    min-height: 2.75rem;
+    place-items: center;
+    text-decoration: none;
+  }
+
+  .language-switch a + a { border-left: 1px solid var(--rule); }
+  .language-switch a:hover, .language-switch a[aria-current] { text-decoration: underline; }
+
   .donate {
     min-height: 2.75rem;
     padding: .55rem .95rem;
@@ -138,7 +164,7 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
     display: none;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 940px) {
     .site-header { --logo-width: clamp(6.7rem, 23vw, 8.25rem); }
 
     .header-inner {
@@ -201,6 +227,20 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/$/, '') === (b
     [data-enhanced] .primary-nav a {
       white-space: normal;
       padding: .72rem;
+    }
+  }
+  @media (max-width: 380px) {
+    .site-header { --logo-width: 5.6rem; }
+    .header-actions { gap: .35rem; }
+    .donate span { display: none; }
+
+    .menu-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 </style>

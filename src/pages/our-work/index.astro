@@ -1,29 +1,32 @@
 ---
+import { languageFor } from '../../i18n';
 import { Image } from 'astro:assets';
 import newClassroom from '../../assets/nazarene-school/new-classroom.webp';
 import Site from '../../layouts/Site.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
-import { base, projects } from '../../data/site';
+import { projects } from '../../data/site';
 
-const description = 'At Ukupela Foundation, we turn compassion into practical action through education, healthcare and social support. Working alongside local communities and institutions in Zambia, we address immediate needs while creating lasting opportunities for children and their communities.';
+const { t, pageBase } = languageFor(Astro.url.pathname);
+
+const description = t("At Ukupela Foundation, we turn compassion into practical action through education, healthcare and social support. Working alongside local communities and institutions in Zambia, we address immediate needs while creating lasting opportunities for children and their communities.");
 ---
-<Site title="Our work" description={description} section="our-work/">
+<Site title={t("Our work")} description={description} section="our-work/">
   <header class="page-heading wrap split work-intro">
-    <h1>Our work</h1>
+    <h1>{t("Our work")}</h1>
     <p>{description}</p>
   </header>
-  <section class="wrap project-index" aria-label="Project index">
+  <section class="wrap project-index" aria-label={t("Project index")}>
     <ul class="project-list">
       {projects.map((project) => (
         <li>
-          <a class:list={['project-row', project.image && 'with-image', project.slug === 'bethel-homes' && 'bethel-homes-row']} href={base + 'our-work/' + project.slug + '/'}>
+          <a class:list={['project-row', project.image && 'with-image', project.slug === 'bethel-homes' && 'bethel-homes-row']} href={pageBase + 'our-work/' + project.slug + '/'}>
             {project.slug === 'nazarene-community-school'
               ? <Image src={newClassroom} alt="" widths={[400, 800, 1200]} sizes="(max-width: 600px) 91vw, 25rem" format="webp" quality={92} />
               : project.image && <ProjectImage image={{ ...project.image, alt: '' }} />}
             <div>
-              <p class="eyebrow">{project.area} <span aria-hidden="true">·</span> {project.period}</p>
-              <h2>{project.title}</h2>
-              <p>{project.summary}</p>
+              <p class="eyebrow">{t(project.area)} <span aria-hidden="true">·</span> {t(project.period)}</p>
+              <h2>{t(project.title)}</h2>
+              <p>{t(project.summary)}</p>
             </div>
             <span class="row-arrow" aria-hidden="true">↗</span>
           </a>

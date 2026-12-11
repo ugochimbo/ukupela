@@ -1,7 +1,10 @@
 ---
+import { languageFor } from '../i18n';
 import { base, type Project } from '../data/site';
+
+const { t } = languageFor(Astro.url.pathname);
 
 interface Props { image: NonNullable<Project['image']>; eager?: boolean; }
 const { image, eager = false } = Astro.props;
 ---
-<img src={base + 'gallery/' + image.file} alt={image.alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+<img src={base + 'gallery/' + image.file} alt={t(image.alt)} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />

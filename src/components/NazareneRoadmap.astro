@@ -1,21 +1,24 @@
 ---
+import { languageFor } from '../i18n';
 import { Image } from 'astro:assets';
+
+const { t } = languageFor(Astro.url.pathname);
 import { nazareneRoadmap } from '../data/nazarene-roadmap';
 ---
 <section class="roadmap" aria-labelledby="nazarene-roadmap-title" data-roadmap>
   <header class="roadmap-intro">
-    <h2 id="nazarene-roadmap-title">Building the Future: Our Journey &amp; Milestones</h2>
-    <p>Step by step, we are transforming Nazarene Community School into a safe, sustainable and inspiring learning environment. Every milestone brings us closer to providing children with the educational opportunities they deserve.</p>
+    <h2 id="nazarene-roadmap-title">{t("Building the Future: Our Journey & Milestones")}</h2>
+    <p>{t("Step by step, we are transforming Nazarene Community School into a safe, sustainable and inspiring learning environment. Every milestone brings us closer to providing children with the educational opportunities they deserve.")}</p>
   </header>
 
-  <ol class="timeline" aria-label="Project timeline from 2024 to 2027" role="list">
+  <ol class="timeline" aria-label={t("Project timeline from 2024 to 2027")} role="list">
     {nazareneRoadmap.map(({ year, title, milestones, target }, index) => {
       const startsYear = year !== nazareneRoadmap[index - 1]?.year;
       return (
         <li class:list={['phase', startsYear && 'year-start', target && 'featured']}>
           <header class="phase-heading">
-            <h3>{startsYear && <span class="year">{year}</span>}{' '}{title}</h3>
-            {target && <p>{target}</p>}
+            <h3>{startsYear && <span class="year">{year}</span>}{' '}{t(title)}</h3>
+            {target && <p>{t(target)}</p>}
           </header>
           <ol class="milestones" role="list">
             {milestones.map(({ title, quarter, id, description, tasks, photo, secondaryPhoto }) => {
@@ -24,9 +27,9 @@ import { nazareneRoadmap } from '../data/nazarene-roadmap';
               return (
                 <li class:list={['milestone', photos.length && 'has-photo', paired && 'has-photo-pair']}>
                   <div class="milestone-copy">
-                    <h4>{id && <span class="quarter">{quarter ? quarter + ' | ' : ''}{id}</span>}{' '}{title}</h4>
-                    {description?.map((paragraph) => <p>{paragraph}</p>)}
-                    {tasks && <ul>{tasks.map((task) => <li>{task}</li>)}</ul>}
+                    <h4>{id && <span class="quarter">{quarter ? quarter + ' | ' : ''}{id}</span>}{' '}{t(title)}</h4>
+                    {description?.map((paragraph) => <p>{t(paragraph)}</p>)}
+                    {tasks && <ul>{tasks.map((task) => <li>{t(task)}</li>)}</ul>}
                   </div>
                   {photos.length > 0 && (
                     <div class="milestone-photos" style={paired ? { '--photo-ratio': photos[0].src.width + ' / ' + photos[0].src.height } : undefined}>
@@ -34,7 +37,7 @@ import { nazareneRoadmap } from '../data/nazarene-roadmap';
                         <figure>
                           <Image
                             src={src}
-                            alt={alt}
+                            alt={t(alt)}
                             class:list={[src.width > src.height && 'landscape-photo']}
                             format="webp"
                             widths={[320, 640, 960, 1280, src.width].filter((width, index, list) => width <= src.width && list.indexOf(width) === index)}
@@ -42,7 +45,7 @@ import { nazareneRoadmap } from '../data/nazarene-roadmap';
                             loading="lazy"
                             decoding="async"
                           />
-                          <figcaption>{caption}</figcaption>
+                          <figcaption>{t(caption)}</figcaption>
                         </figure>
                       ))}
                     </div>

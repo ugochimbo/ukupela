@@ -1,4 +1,7 @@
 ---
+import { languageFor } from '../i18n';
+
+const { t } = languageFor(Astro.url.pathname);
 const profiles = [
   {
     label: 'LinkedIn',
@@ -16,7 +19,7 @@ const profiles = [
   },
 ];
 ---
-<ul class="social-links" aria-label="Social media" role="list">
+<ul class="social-links" aria-label={t("Social media")} role="list">
   {profiles.map(({ label, url, icon }) => (
     <li>
       <a href={url} aria-label={label}>

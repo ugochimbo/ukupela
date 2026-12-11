@@ -1,26 +1,29 @@
 ---
+import { languageFor } from '../../i18n';
 import Site from '../../layouts/Site.astro';
 import NazareneRoadmap from '../../components/NazareneRoadmap.astro';
 import NazareneSchoolPhotos from '../../components/NazareneSchoolPhotos.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
-import { base, projects, type Project } from '../../data/site';
+import { projects, type Project } from '../../data/site';
+
+const { t, pageBase } = languageFor(Astro.url.pathname);
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props as { project: Project };
 const isNazarene = project.slug === 'nazarene-community-school';
-const title = isNazarene ? 'Building a Better Future at Nazarene' : project.title;
-const summary = isNazarene
+const title = t(isNazarene ? 'Building a Better Future at Nazarene' : project.title);
+const summary = t(isNazarene
   ? 'Transforming Nazarene Community School through a solar-powered water supply and a new permanent classroom, creating a better learning environment in partnership with the local community.'
-  : project.summary;
-const location = isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.location;
+  : project.summary);
+const location = t(isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.location);
 ---
 <Site title={title} description={summary} section="our-work/">
   <article class="wrap project-story">
     <header class="story-heading">
-      <a class="text-link" href={base + 'our-work/'}><span aria-hidden="true">←</span> All projects</a>
-      <p class="eyebrow">{project.area} <span aria-hidden="true">·</span> {project.period}</p>
+      <a class="text-link" href={pageBase + 'our-work/'}><span aria-hidden="true">←</span> {t("All projects")}</a>
+      <p class="eyebrow">{t(project.area)} <span aria-hidden="true">·</span> {t(project.period)}</p>
       <h1>{title}</h1>
       <p class="lede">{summary}</p>
       <p class="location">{location}</p>
@@ -28,7 +31,7 @@ const location = isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.lo
     {isNazarene ? <NazareneSchoolPhotos /> : project.image && <figure class="story-figure"><ProjectImage image={project.image} eager /></figure>}
     {project.story.length > 0 && (
       <div class="prose story-body">
-        {project.story.map(({ heading, text }) => <section><h2>{heading}</h2><p>{text}</p></section>)}
+        {project.story.map(({ heading, text }) => <section><h2>{t(heading)}</h2><p>{t(text)}</p></section>)}
       </div>
     )}
     {isNazarene && <NazareneRoadmap />}

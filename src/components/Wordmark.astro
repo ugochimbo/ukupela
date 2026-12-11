@@ -1,7 +1,10 @@
 ---
 import { base } from '../data/site';
+import { languageFor } from '../i18n';
+
+const { pageBase, t } = languageFor(Astro.url.pathname);
 ---
-<a class="wordmark" href={base} aria-label="Ukupela Foundation home">
+<a class="wordmark" href={pageBase} aria-label={t("Ukupela Foundation home")}>
   <img src={base + 'brand/ukupela-logo.png'} alt="" width="426" height="243" />
 </a>
 

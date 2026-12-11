@@ -1,0 +1,26 @@
+---
+import Home from '../index.astro';
+import About from '../about/index.astro';
+import Contact from '../contact/index.astro';
+import Donate from '../donate/index.astro';
+import GetInvolved from '../get-involved/index.astro';
+import Impressum from '../impressum/index.astro';
+import Privacy from '../privacy/index.astro';
+import OurWork from '../our-work/index.astro';
+import ProjectPage from '../our-work/[slug].astro';
+import { projects, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  const pages = [undefined, 'about', 'contact', 'donate', 'get-involved', 'impressum', 'privacy', 'our-work'];
+  return [
+    ...pages.map((path) => ({ params: { path }, props: {} })),
+    ...projects.map((project) => ({ params: { path: 'our-work/' + project.slug }, props: { project } })),
+  ];
+}
+
+const pages = { about: About, contact: Contact, donate: Donate, 'get-involved': GetInvolved, impressum: Impressum, privacy: Privacy, 'our-work': OurWork };
+const { project } = Astro.props as { project?: Project };
+const path = Astro.params.path as keyof typeof pages | undefined;
+const Page = path ? pages[path] : Home;
+---
+{project ? <ProjectPage project={project} /> : <Page />}
