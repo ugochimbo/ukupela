@@ -4,16 +4,84 @@ import Site from '../../layouts/Site.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import { email } from '../../data/site';
 
-const { t } = languageFor(Astro.url.pathname);
+const { t, pageBase } = languageFor(Astro.url.pathname);
 
 const description = t("Contact Ukupela Foundation e.V. about projects, volunteering, membership or donations.");
 ---
 <Site title={t("Contact")} description={description} section="contact/">
   <PageHeading title={t("Contact us")} description={description} />
   <section class="wrap section split">
+    <form class="contact-form" method="POST" action="https://api.web3forms.com/submit"
+      data-sending={t("Sending…")} data-success={t("Your message was sent.")}
+      data-error={t("We couldn’t send your message. Please try again or email us directly.")}>
+      <input type="hidden" name="access_key" value="a1b93e18-03ba-416e-96b9-61c1cdbfde5a" />
+      <input type="hidden" name="subject" value="Ukupela Foundation website enquiry" />
+      <input type="checkbox" name="botcheck" hidden />
+      <label>{t("Name")} <input name="name" autocomplete="name" required /></label>
+      <label>{t("Email address")} <input type="email" name="email" autocomplete="email" required /></label>
+      <label>{t("Message")} <textarea name="message" rows="6" required></textarea></label>
+      <p class="form-privacy"><a href={pageBase + 'privacy/'}>{t("How we handle your message")}</a></p>
+      <button class="button" type="submit">{t("Send")}</button>
+      <p role="status"></p>
+    </form>
     <div>
       <h2>{t("Email us")}</h2>
       <p><a class="text-link" href={'mailto:' + email}>{email}</a></p>
     </div>
   </section>
 </Site>
+
+<style>
+  .contact-form, .contact-form label { display: grid; gap: .55rem; }
+  .contact-form { gap: 1rem; }
+  .contact-form label { font-weight: 650; }
+  .contact-form input:not([hidden]), .contact-form textarea {
+    width: 100%;
+    padding: .65rem .8rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--muted);
+    border-radius: .35rem;
+    font: inherit;
+    font-weight: 400;
+  }
+  .contact-form textarea { resize: vertical; }
+  .form-privacy { font-size: .9rem; }
+  .contact-form [role="status"]:empty { display: none; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  const button = form?.querySelector<HTMLButtonElement>('button');
+  const status = form?.querySelector<HTMLElement>('[role="status"]');
+
+  if (form && button && status) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+
+      button.disabled = true;
+      status.textContent = form.dataset.sending ?? '';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+          signal: AbortSignal.timeout(20000),
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+          status.textContent = form.dataset.error ?? '';
+          return;
+        }
+
+        form.reset();
+        status.textContent = form.dataset.success ?? '';
+      } catch {
+        status.textContent = form.dataset.error ?? '';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
