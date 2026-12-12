@@ -15,6 +15,7 @@ export const german: Readonly<Record<string, string>> = {
   "Get involved": "Mitmachen",
   "Contact": "Kontakt",
   "Donate": "Spenden",
+  "Home": "Startseite",
   "Main navigation": "Hauptnavigation",
   "Menu": "Menü",
   "Skip to content": "Zum Inhalt springen",
