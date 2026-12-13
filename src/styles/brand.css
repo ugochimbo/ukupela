@@ -11,6 +11,7 @@
 
   /* Shared roles */
   --surface: var(--brand-white);
+  --surface-soft-teal: color-mix(in srgb, var(--brand-teal) 4%, var(--surface));
   --surface-warm: color-mix(in srgb, var(--brand-sand) 16%, var(--surface));
   --surface-selected: var(--brand-sand);
   --ink: var(--brand-black);

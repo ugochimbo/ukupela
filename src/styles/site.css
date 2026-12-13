@@ -91,6 +91,12 @@ dt { font-weight: 700; }
 .page-heading { padding-block: clamp(2.8rem, 7vw, 6rem); border-bottom: 1px solid var(--rule); }
 .page-heading p { max-width: 52ch; margin-top: 1.15rem; font-size: clamp(1.1rem, 2.3vw, 1.45rem); color: var(--muted); }
 .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.25rem clamp(1rem, 5vw, 5rem); }
+.soft-teal-panel {
+  background: var(--surface-soft-teal);
+  border-radius: .4rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
 .rule { border-top: 1px solid var(--rule); }
 .prose { max-width: 67ch; }
 .prose > * + * { margin-top: 1.1rem; }

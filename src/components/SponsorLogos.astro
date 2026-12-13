@@ -8,7 +8,7 @@ import { sponsors } from '../data/site';
 
 const logos = { artemis, defutech, migrapolis, ivoryTech };
 ---
-<ul class="sponsor-logos">
+<ul class="sponsor-logos soft-teal-panel">
   {sponsors.map(({ name, url, logo }) => (
     <li>
       <a href={url} target="_blank" rel="noopener noreferrer">
@@ -24,9 +24,6 @@ const logos = { artemis, defutech, migrapolis, ivoryTech };
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.25rem clamp(.8rem, 3vw, 2rem);
-    padding: clamp(1rem, 3vw, 2rem);
-    background: color-mix(in srgb, var(--brand-teal) 4%, var(--surface));
-    border-radius: .4rem;
     margin: 1.5rem 0 0;
     list-style: none;
   }
