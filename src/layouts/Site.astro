@@ -19,8 +19,12 @@ const englishCanonical = new URL(englishUrl.slice(base.length), productionOrigin
 const germanCanonical = new URL(germanUrl.slice(base.length), productionOrigin + '/');
 const canonical = lang === 'de' ? germanCanonical : englishCanonical;
 const imageOrigin = isProductionSite ? productionOrigin : process.env.CF_PAGES_URL ?? Astro.site ?? Astro.url;
-const shareImage = new URL(base + `brand/share-${lang}.jpg`, imageOrigin);
-const shareImageAlt = t("Ukupela Foundation logo and pupils at Nazarene Community School");
+const isNazarene = englishCanonical.pathname === '/our-work/nazarene-community-school/';
+const card = isNazarene ? 'share-nazarene' : 'share';
+const shareImage = new URL(base + `brand/${card}-${lang}.jpg`, imageOrigin);
+const shareImageAlt = isNazarene
+  ? t("The new permanent classroom block with a blue roof")
+  : t("Ukupela members behind a table at an outdoor community event");
 ---
 <!doctype html>
 <html lang={lang}>
