@@ -1,7 +1,8 @@
 ---
 import '../styles/site.css';
 import { languageFor } from '../i18n';
-import { bankDetails, email, navigation } from '../data/site';
+import { bankDetails, base, email, navigation } from '../data/site';
+import { isProductionSite, productionOrigin } from '../data/seo';
 import Header from '../components/Header.astro';
 import Wordmark from '../components/Wordmark.astro';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -14,7 +15,12 @@ interface Props {
 const { title, description, section } = Astro.props;
 const { lang, t, pageBase, englishUrl, germanUrl } = languageFor(Astro.url.pathname);
 const pageTitle = title ? title + ' | Ukupela Foundation' : 'Ukupela Foundation | ' + t('In Our Youth Lies The Future');
-const isDevelopment = Astro.site?.hostname !== 'ukupela-foundation.org';
+const englishCanonical = new URL(englishUrl.slice(base.length), productionOrigin + '/');
+const germanCanonical = new URL(germanUrl.slice(base.length), productionOrigin + '/');
+const canonical = lang === 'de' ? germanCanonical : englishCanonical;
+const imageOrigin = isProductionSite ? productionOrigin : process.env.CF_PAGES_URL ?? Astro.site ?? Astro.url;
+const shareImage = new URL(base + `brand/share-${lang}.jpg`, imageOrigin);
+const shareImageAlt = t("Ukupela Foundation logo and pupils at Nazarene Community School");
 ---
 <!doctype html>
 <html lang={lang}>
@@ -22,10 +28,29 @@ const isDevelopment = Astro.site?.hostname !== 'ukupela-foundation.org';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    {isDevelopment && <meta name="robots" content="noindex" />}
+    {!isProductionSite && <meta name="robots" content="noindex" />}
     <title>{pageTitle}</title>
-    <link rel="alternate" hreflang="en" href={new URL(englishUrl, Astro.site ?? Astro.url)} />
-    <link rel="alternate" hreflang="de" href={new URL(germanUrl, Astro.site ?? Astro.url)} />
+    <link rel="icon" type="image/png" sizes="192x192" href={base + 'brand/favicon.png'} />
+    <link rel="apple-touch-icon" href={base + 'brand/favicon.png'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={englishCanonical} />
+    <link rel="alternate" hreflang="de" href={germanCanonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ukupela Foundation" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'de' ? 'en_GB' : 'de_DE'} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
   </head>
   <body>
     <a class="skip" href="#main">{t("Skip to content")}</a>
