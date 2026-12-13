@@ -1,4 +1,5 @@
 export const german: Readonly<Record<string, string>> = {
+  "Recent updates": "Aktuelles",
   "Progress at Nazarene Community School": "Fortschritte an der Nazarene Community School",
   "See the school’s progress": "Die Fortschritte der Schule entdecken",
   "The people behind Ukupela": "Die Menschen hinter Ukupela",
