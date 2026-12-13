@@ -52,7 +52,7 @@ const mission = t("We work with local partners in Zambia to expand children’s 
   </section>
 
   <section class="section wrap rule" aria-labelledby="recent-updates-title">
-    <h2 id="recent-updates-title">{t("Recent updates")}</h2>
+    <h2 id="recent-updates-title" class="eyebrow updates-label">{t("Recent updates")}</h2>
     <article class="home-update" aria-labelledby="school-progress-title">
       <div class="section-head">
         <h3 id="school-progress-title">{t("Progress at Nazarene Community School")}</h3>
@@ -90,7 +90,12 @@ const mission = t("We work with local partners in Zambia to expand children’s 
 </Site>
 
 <style>
-  .home-update { margin-top: clamp(1.2rem, 3vw, 2rem); }
+  .updates-label {
+    color: var(--link);
+    font-family: inherit;
+    line-height: inherit;
+  }
+  .home-update { margin-top: clamp(.65rem, 1.5vw, 1rem); }
   .home-update h3 {
     color: var(--heading);
     font-family: var(--serif);
