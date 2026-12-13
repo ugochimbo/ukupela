@@ -75,7 +75,7 @@ const description = t("Ukupela means “to give.” We are a registered associat
   <section class="wrap section split rule">
     <div><h2>{t("Our sponsors")}</h2><p>{t("Thank you to the organisations that support our work.")}</p></div>
     <ul class="plain-list people">
-      {sponsors.map(({ name, url }) => <li><a href={url}>{name} <span aria-hidden="true">↗</span></a></li>)}
+      {sponsors.map(({ name, url }) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a></li>)}
     </ul>
   </section>
   <section class="wrap section split rule" aria-labelledby="sdg-title">

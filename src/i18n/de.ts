@@ -44,8 +44,6 @@ export const german: Readonly<Record<string, string>> = {
   "Classrooms, learning materials and safe water.": "Klassenzimmer, Lernmaterialien und sauberes Trinkwasser.",
   "Practical improvements to spaces where children receive care.": "Konkrete Verbesserungen in Einrichtungen, in denen Kinder versorgt werden.",
   "Working with organisations that support children and young people.": "Zusammenarbeit mit Organisationen, die Kinder und Jugendliche unterstützen.",
-  "From the projects": "Aus unseren Projekten",
-  "See all projects": "Alle Projekte ansehen",
   "Work with us": "Gemeinsam etwas bewegen",
   "Become a member, volunteer in Germany or Zambia, or propose a project.": "Werden Sie Mitglied, engagieren Sie sich in Deutschland oder Sambia oder schlagen Sie ein Projekt vor.",
   "Ways to get involved": "So können Sie mitmachen",

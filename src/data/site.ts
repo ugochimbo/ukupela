@@ -21,7 +21,7 @@ export const sponsors = [
   { name: 'Artemis Franchise GmbH', url: 'https://www.artemis-franchise.com/' },
   { name: 'DeFuTech', url: 'https://defutech.de/' },
   { name: 'MIGRApolis', url: 'https://migrapolis.de/' },
-  { name: 'Ivory Tech', url: 'https://ivory.tech/' },
+  { name: 'Ivory Tech', url: 'https://ivorytechgroup.com/' },
 ];
 
 export interface Project {

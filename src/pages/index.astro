@@ -3,17 +3,13 @@ import { languageFor } from '../i18n';
 import { Image } from 'astro:assets';
 import schoolChildren from '../assets/home/school-children.webp';
 import Site from '../layouts/Site.astro';
-import ProjectImage from '../components/ProjectImage.astro';
 import NazareneSchoolPhotos from '../components/NazareneSchoolPhotos.astro';
 import eventStand from '../assets/community/ukupela-event-01.webp';
-import { projects, sponsors } from '../data/site';
+import { sponsors } from '../data/site';
 
 const { lang, t, pageBase } = languageFor(Astro.url.pathname);
 
 const nazareneSlug = 'nazarene-community-school';
-const featuredProjects = projects.filter(({ slug }) =>
-  slug === nazareneSlug || slug === 'liteta-district-hospital'
-);
 const mission = t("We work with local partners in Zambia to expand children’s access to education, healthcare and social support.");
 ---
 <Site description={mission}>
@@ -55,25 +51,6 @@ const mission = t("We work with local partners in Zambia to expand children’s 
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="stories-title">
-    <div class="section-head">
-      <h2 id="stories-title">{t("From the projects")}</h2>
-      <a class="text-link" href={pageBase + 'our-work/'}>{t("See all projects")} <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="story-grid">
-      {featuredProjects.map((project) => (
-        <article class="story-card">
-          {project.image && <ProjectImage image={project.image} />}
-          <div class="story-copy">
-            <p class="eyebrow">{t(project.area)}</p>
-            <h3><a href={pageBase + 'our-work/' + project.slug + '/'}>{t(project.title)} <span aria-hidden="true">↗</span></a></h3>
-            <p>{t(project.summary)}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
   <section class="section wrap rule" aria-labelledby="school-progress-title">
     <div class="section-head">
       <h2 id="school-progress-title">{t("Progress at Nazarene Community School")}</h2>
@@ -97,7 +74,7 @@ const mission = t("We work with local partners in Zambia to expand children’s 
     <h2 id="home-sponsors-title">{t("Our sponsors")}</h2>
     <p class="sponsor-thanks">{t("Thank you to the organisations that support our work.")}</p>
     <ul class="home-sponsors">
-      {sponsors.map(({ name, url }) => <li><a href={url}>{name} <span aria-hidden="true">↗</span></a></li>)}
+      {sponsors.map(({ name, url }) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a></li>)}
     </ul>
   </section>
 
