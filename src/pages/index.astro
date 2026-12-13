@@ -5,7 +5,7 @@ import schoolChildren from '../assets/home/school-children.webp';
 import Site from '../layouts/Site.astro';
 import NazareneSchoolPhotos from '../components/NazareneSchoolPhotos.astro';
 import eventStand from '../assets/community/ukupela-event-01.webp';
-import { sponsors } from '../data/site';
+import SponsorLogos from '../components/SponsorLogos.astro';
 
 const { lang, t, pageBase } = languageFor(Astro.url.pathname);
 
@@ -73,9 +73,7 @@ const mission = t("We work with local partners in Zambia to expand children’s 
   <section class="section wrap rule" aria-labelledby="home-sponsors-title">
     <h2 id="home-sponsors-title">{t("Our sponsors")}</h2>
     <p class="sponsor-thanks">{t("Thank you to the organisations that support our work.")}</p>
-    <ul class="home-sponsors">
-      {sponsors.map(({ name, url }) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a></li>)}
-    </ul>
+    <SponsorLogos />
   </section>
 
   <section class="participate wrap" aria-labelledby="participate-title">
@@ -98,19 +96,9 @@ const mission = t("We work with local partners in Zambia to expand children’s 
   .home-community p { max-width: 46ch; margin-block: 1rem; color: var(--muted); }
   .home-community img { border-radius: .4rem; }
   .sponsor-thanks { margin-top: .65rem; }
-  .home-sponsors {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .85rem 1.5rem;
-    padding: 0;
-    margin: 1.5rem 0 0;
-    list-style: none;
-  }
-  .home-sponsors a { color: var(--heading); }
 
   @media (max-width: 700px) {
     .home-community { grid-template-columns: 1fr; }
-    .home-sponsors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   .hero-copy-de h1 {

@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import artemis from '../assets/sponsors/artemis-franchise.png';
+import defutech from '../assets/sponsors/defutech.png';
+import migrapolis from '../assets/sponsors/migrapolis.jpg';
+import ivoryTech from '../assets/sponsors/ivory-tech.svg';
+import { sponsors } from '../data/site';
+
+const logos = { artemis, defutech, migrapolis, ivoryTech };
+---
+<ul class="sponsor-logos">
+  {sponsors.map(({ name, url, logo }) => (
+    <li>
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        <Image src={logos[logo]} alt="" loading="lazy" widths={[200, 400]} sizes="(max-width: 700px) 42vw, 11rem" />
+        <span>{name} <span aria-hidden="true">↗</span></span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sponsor-logos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem clamp(.8rem, 3vw, 2rem);
+    padding: 0;
+    margin: 1.5rem 0 0;
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    height: 100%;
+    gap: .65rem;
+    color: var(--heading);
+    text-align: center;
+    font-size: .9rem;
+  }
+
+  img {
+    width: min(100%, 11rem);
+    height: clamp(3.1rem, 6vw, 5rem);
+    object-fit: contain;
+    background: transparent;
+  }
+
+  @media (max-width: 700px) {
+    .sponsor-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

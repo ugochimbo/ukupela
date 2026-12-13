@@ -18,10 +18,10 @@ export const navigation = [
 ];
 
 export const sponsors = [
-  { name: 'Artemis Franchise GmbH', url: 'https://www.artemis-franchise.com/' },
-  { name: 'DeFuTech', url: 'https://defutech.de/' },
-  { name: 'MIGRApolis', url: 'https://migrapolis.de/' },
-  { name: 'Ivory Tech', url: 'https://ivorytechgroup.com/' },
+  { name: 'Artemis Franchise GmbH', url: 'https://www.artemis-franchise.com/', logo: 'artemis' as const },
+  { name: 'DeFuTech', url: 'https://defutech.de/', logo: 'defutech' as const },
+  { name: 'MIGRApolis', url: 'https://migrapolis.de/', logo: 'migrapolis' as const },
+  { name: 'Ivory Tech', url: 'https://ivorytechgroup.com/', logo: 'ivoryTech' as const },
 ];
 
 export interface Project {

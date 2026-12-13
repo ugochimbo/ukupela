@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import PortraitGrid from '../../components/PortraitGrid.astro';
-import { sponsors } from '../../data/site';
+import SponsorLogos from '../../components/SponsorLogos.astro';
 
 import eventStand from '../../assets/community/ukupela-event-01.webp';
 import groupGathering from '../../assets/community/ukupela-event-02.webp';
@@ -72,11 +72,10 @@ const description = t("Ukupela means “to give.” We are a registered associat
     <h2 id="zambia-team-title">{t("Zambia Operation Team")}</h2>
     <PortraitGrid members={zambiaTeam} />
   </section>
-  <section class="wrap section split rule">
-    <div><h2>{t("Our sponsors")}</h2><p>{t("Thank you to the organisations that support our work.")}</p></div>
-    <ul class="plain-list people">
-      {sponsors.map(({ name, url }) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a></li>)}
-    </ul>
+  <section class="wrap section rule" aria-labelledby="about-sponsors-title">
+    <h2 id="about-sponsors-title">{t("Our sponsors")}</h2>
+    <p class="sponsor-thanks">{t("Thank you to the organisations that support our work.")}</p>
+    <SponsorLogos />
   </section>
   <section class="wrap section split rule" aria-labelledby="sdg-title">
     <h2 id="sdg-title">{t("Our Commitment to Sustainable Development")}</h2>
@@ -99,6 +98,8 @@ const description = t("Ukupela means “to give.” We are a registered associat
 </Site>
 
 <style>
+  .sponsor-thanks { margin-top: .65rem; }
+
   .zambia-team { padding-block-start: clamp(0px, 3.5vw - 1rem, .7rem); }
 
   :global(main):has(.member-photos) {
