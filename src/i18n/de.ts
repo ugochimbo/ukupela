@@ -1,4 +1,10 @@
 export const german: Readonly<Record<string, string>> = {
+  "Progress at Nazarene Community School": "Fortschritte an der Nazarene Community School",
+  "See the school’s progress": "Die Fortschritte der Schule entdecken",
+  "The people behind Ukupela": "Die Menschen hinter Ukupela",
+  "Our members in Germany and our operations team in Zambia work alongside local partners to support children and their communities.": "Unsere Mitglieder in Deutschland und unser Team in Sambia arbeiten mit lokalen Partnern zusammen, um Kinder und ihre Gemeinschaften zu unterstützen.",
+  "Meet our team": "Unser Team kennenlernen",
+  "Ways to help": "So können Sie helfen",
   "Name": "Name",
   "Email address": "E-Mail-Adresse",
   "Message": "Nachricht",

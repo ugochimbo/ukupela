@@ -4,6 +4,8 @@ import { Image } from 'astro:assets';
 import originalSchool from '../assets/nazarene-school/original-school.webp';
 import newClassroom from '../assets/nazarene-school/new-classroom.webp';
 
+interface Props { loading?: 'eager' | 'lazy' }
+const { loading = 'eager' } = Astro.props;
 const { t } = languageFor(Astro.url.pathname);
 
 const photos = [
@@ -22,7 +24,7 @@ const photos = [
 <div class="school-photos" role="group" aria-label={t("The original school and new classroom block")}>
   {photos.map(({ src, alt, caption }) => (
     <figure>
-      <Image src={src} alt={t(alt)} format="webp" widths={[480, 800, 1200, 1600]} sizes="(max-width: 640px) 91vw, (max-width: 1388px) 45vw, 39rem" loading="eager" decoding="async" />
+      <Image src={src} alt={t(alt)} format="webp" widths={[480, 800, 1200, 1600]} sizes="(max-width: 640px) 91vw, (max-width: 1388px) 45vw, 39rem" loading={loading} decoding="async" />
       <figcaption>{t(caption)}</figcaption>
     </figure>
   ))}
