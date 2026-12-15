@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import schoolChildren from '../assets/home/school-children.webp';
 import Site from '../layouts/Site.astro';
 import NazareneSchoolPhotos from '../components/NazareneSchoolPhotos.astro';
-import eventStand from '../assets/community/ukupela-event-01.webp';
+import teamCollage from '../assets/community/ukupela-team-collage.jpg';
 import SponsorLogos from '../components/SponsorLogos.astro';
 
 const { lang, t, pageBase } = languageFor(Astro.url.pathname);
@@ -68,7 +68,7 @@ const mission = t("We work with local partners in Zambia to expand children’s 
       <p>{t("Our members in Germany and our operations team in Zambia work alongside local partners to support children and their communities.")}</p>
       <a class="text-link" href={pageBase + 'about/#about-board-title'}>{t("Meet our team")} <span aria-hidden="true">→</span></a>
     </div>
-    <Image src={eventStand} alt={t("Ukupela members behind a table at an outdoor community event")}
+    <Image src={teamCollage} alt={t("Collage of Ukupela members and community activities in Germany and Zambia")}
       widths={[480, 800, 1200]} sizes="(max-width: 700px) 91vw, min(48vw, 42rem)"
       format="webp" loading="lazy" />
   </section>
