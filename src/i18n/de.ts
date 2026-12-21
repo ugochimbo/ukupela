@@ -1,4 +1,12 @@
 export const german: Readonly<Record<string, string>> = {
+  "Fundraising in Germany": "Spendenaktionen in Deutschland",
+  "Every year, Ukupela members in Germany raise funds for our projects in Zambia. Our current campaign, Buy a Brick, supports classroom construction at Nazarene Community School. Past fundraising helped provide a solar-powered water supply for the school. Our events also raise funds for the foundation’s work and the needs that arise along the way.": "Jedes Jahr sammeln Ukupela-Mitglieder in Deutschland Spenden für unsere Projekte in Sambia. Unsere aktuelle Kampagne Buy a Brick unterstützt den Bau von Klassenräumen an der Nazarene Community School. Frühere Spendenaktionen halfen dabei, die Schule mit einer solarbetriebenen Wasserversorgung auszustatten. Bei unseren Veranstaltungen sammeln wir auch Spenden für die Arbeit der Stiftung und für den Bedarf, der sich dabei ergibt.",
+  "Ukupela members at an outdoor Buy a Brick stall": "Ukupela-Mitglieder an einem Buy-a-Brick-Stand im Freien",
+  "Ukupela members behind a Buy a Brick market display": "Ukupela-Mitglieder hinter einem Buy-a-Brick-Marktstand",
+  "Three Ukupela members behind a colourful fundraising stall": "Drei Ukupela-Mitglieder hinter einem farbenfrohen Spendenstand",
+  "Ukupela members displaying crafts at a fundraising stall": "Ukupela-Mitglieder präsentieren Kunsthandwerk an einem Spendenstand",
+  "Ukupela members and supporters behind a fundraising table": "Ukupela-Mitglieder und Unterstützende hinter einem Spendentisch",
+  "Supporters with Buy a Brick leaflets at a fundraising event": "Unterstützende mit Buy-a-Brick-Flyern bei einer Spendenveranstaltung",
   "Recent updates": "Aktuelles",
   "Progress at Nazarene Community School": "Fortschritte an der Nazarene Community School",
   "See the school’s progress": "Die Fortschritte der Schule entdecken",

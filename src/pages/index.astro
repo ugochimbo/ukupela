@@ -4,13 +4,27 @@ import { Image } from 'astro:assets';
 import schoolChildren from '../assets/home/school-children.webp';
 import Site from '../layouts/Site.astro';
 import NazareneSchoolPhotos from '../components/NazareneSchoolPhotos.astro';
-import eventStand from '../assets/community/ukupela-event-01.webp';
+import buyABrickOutdoors from '../assets/fundraising/buy-a-brick-outdoors.webp';
+import buyABrickMarket from '../assets/fundraising/buy-a-brick-market.webp';
+import indoorFundraisingStall from '../assets/fundraising/indoor-fundraising-stall.webp';
+import fundraisingCrafts from '../assets/fundraising/fundraising-crafts.webp';
+import communityFundraiser from '../assets/fundraising/community-fundraiser.webp';
+import campaignSupporters from '../assets/fundraising/campaign-supporters.webp';
 import SponsorLogos from '../components/SponsorLogos.astro';
 
 const { lang, t, pageBase } = languageFor(Astro.url.pathname);
 
 const nazareneSlug = 'nazarene-community-school';
 const mission = t("We work with local partners in Zambia to expand children’s access to education, healthcare and social support.");
+
+const fundraisingPhotos = [
+  { src: buyABrickOutdoors, alt: "Ukupela members at an outdoor Buy a Brick stall" },
+  { src: buyABrickMarket, alt: "Ukupela members behind a Buy a Brick market display" },
+  { src: indoorFundraisingStall, alt: "Three Ukupela members behind a colourful fundraising stall" },
+  { src: fundraisingCrafts, alt: "Ukupela members displaying crafts at a fundraising stall" },
+  { src: communityFundraiser, alt: "Ukupela members and supporters behind a fundraising table" },
+  { src: campaignSupporters, alt: "Supporters with Buy a Brick leaflets at a fundraising event" },
+];
 ---
 <Site description={mission}>
   <section class="hero wrap" aria-labelledby="home-title">
@@ -62,15 +76,16 @@ const mission = t("We work with local partners in Zambia to expand children’s 
     </article>
   </section>
 
-  <section class="section wrap rule home-community" aria-labelledby="home-community-title">
-    <div>
-      <h2 id="home-community-title">{t("The people behind Ukupela")}</h2>
-      <p>{t("Our members in Germany and our operations team in Zambia work alongside local partners to support children and their communities.")}</p>
-      <a class="text-link" href={pageBase + 'about/#about-board-title'}>{t("Meet our team")} <span aria-hidden="true">→</span></a>
+  <section class="section wrap rule fundraising" aria-labelledby="home-community-title">
+    <h2 id="home-community-title">{t("Fundraising in Germany")}</h2>
+    <p>{t("Every year, Ukupela members in Germany raise funds for our projects in Zambia. Our current campaign, Buy a Brick, supports classroom construction at Nazarene Community School. Past fundraising helped provide a solar-powered water supply for the school. Our events also raise funds for the foundation’s work and the needs that arise along the way.")}</p>
+    <a class="text-link" href={pageBase + 'donate/'}>{t("Donate")} <span aria-hidden="true">→</span></a>
+    <div class="fundraising-gallery">
+      {fundraisingPhotos.map(({ src, alt }) => (
+        <Image src={src} alt={t(alt)} widths={[320, 480, 720, 960]}
+          sizes="(max-width: 700px) 44vw, min(30vw, 26rem)" format="webp" loading="lazy" />
+      ))}
     </div>
-    <Image src={eventStand} alt={t("Ukupela members behind a table at an outdoor community event")}
-      widths={[480, 800, 1200]} sizes="(max-width: 700px) 91vw, min(48vw, 42rem)"
-      format="webp" loading="lazy" />
   </section>
 
   <section class="section wrap rule" aria-labelledby="home-sponsors-title">
@@ -108,18 +123,19 @@ const mission = t("We work with local partners in Zambia to expand children’s 
   }
 
 
-  .home-community {
+  .fundraising p { max-width: 68ch; margin-block: 1rem; color: var(--muted); }
+  .fundraising-gallery {
     display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-    gap: clamp(1.25rem, 5vw, 5rem);
-    align-items: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.55rem, 1.5vw, 1.25rem);
+    margin-top: 1.5rem;
   }
-  .home-community p { max-width: 46ch; margin-block: 1rem; color: var(--muted); }
-  .home-community img { border-radius: .4rem; }
+  .fundraising-gallery img { aspect-ratio: 4 / 3; border-radius: .4rem; }
+  .fundraising-gallery img:last-child { object-position: center 36%; }
   .sponsor-thanks { margin-top: .65rem; }
 
   @media (max-width: 700px) {
-    .home-community { grid-template-columns: 1fr; }
+    .fundraising-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   .hero-copy-de h1 {
