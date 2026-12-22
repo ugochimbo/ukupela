@@ -7,6 +7,7 @@ import NazareneSchoolPhotos from '../components/NazareneSchoolPhotos.astro';
 import buyABrickOutdoors from '../assets/fundraising/buy-a-brick-outdoors.webp';
 import buyABrickMarket from '../assets/fundraising/buy-a-brick-market.webp';
 import indoorFundraisingStall from '../assets/fundraising/indoor-fundraising-stall.webp';
+import bottleDepositCampaign from '../assets/fundraising/bottle-deposit-campaign.webp';
 import SponsorLogos from '../components/SponsorLogos.astro';
 
 const { lang, t, pageBase } = languageFor(Astro.url.pathname);
@@ -14,10 +15,11 @@ const { lang, t, pageBase } = languageFor(Astro.url.pathname);
 const nazareneSlug = 'nazarene-community-school';
 const mission = t("We work with local partners in Zambia to expand children’s access to education, healthcare and social support.");
 
+const buyABrickCaption = "Buy a Brick fundraiser at the Protestant Parish of Düsseldorf South";
 const fundraisingPhotos = [
-  { src: buyABrickOutdoors, alt: "Ukupela members at an outdoor Buy a Brick stall" },
-  { src: buyABrickMarket, alt: "Ukupela members behind a Buy a Brick market display" },
-  { src: indoorFundraisingStall, alt: "Three Ukupela members behind a colourful fundraising stall" },
+  { src: buyABrickOutdoors, caption: buyABrickCaption, alt: "Ukupela members at an outdoor Buy a Brick stall" },
+  { src: buyABrickMarket, caption: buyABrickCaption, alt: "Ukupela members behind a Buy a Brick market display" },
+  { src: indoorFundraisingStall, caption: "Fundraising at the I.B.I.S. Summer Fete", alt: "Three Ukupela members behind a colourful fundraising stall" },
 ];
 ---
 <Site description={mission}>
@@ -72,12 +74,25 @@ const fundraisingPhotos = [
 
   <section class="section wrap rule fundraising" aria-labelledby="home-community-title">
     <h2 id="home-community-title">{t("Fundraising in Germany")}</h2>
-    <p>{t("Every year, Ukupela members in Germany raise funds for our projects in Zambia. Our current campaign, Buy a Brick, supports classroom construction at Nazarene Community School. Past fundraising helped provide a solar-powered water supply for the school. Our events also raise funds for the foundation’s work and the needs that arise along the way.")}</p>
-    <a class="text-link" href={pageBase + 'donate/'}>{t("Donate")} <span aria-hidden="true">→</span></a>
+    <div class="fundraising-intro">
+      <div>
+        <p>{t("Every year, Ukupela members in Germany raise funds for our projects in Zambia. Our current campaign, Buy a Brick, supports classroom construction at Nazarene Community School. Past fundraising helped provide a solar-powered water supply for the school. Our events also raise funds for the foundation’s work and the needs that arise along the way.")}</p>
+        <a class="text-link" href={pageBase + 'donate/'}>{t("Donate")} <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="bottle-deposit">
+        <figcaption>{t("Bottle deposit fundraiser")}</figcaption>
+        <Image src={bottleDepositCampaign} alt={t("A woman holding a framed Ukupela poster")}
+          widths={[320, 480, 720]} sizes="(max-width: 700px) 91vw, min(30vw, 26rem)" format="webp" loading="lazy" />
+        <p>{t("Children and parents in Germany collected returnable bottles and donated the refunds from the bottle deposits (Pfand) to Ukupela.")}</p>
+      </figure>
+    </div>
     <div class="fundraising-gallery">
-      {fundraisingPhotos.map(({ src, alt }) => (
-        <Image src={src} alt={t(alt)} widths={[320, 480, 720, 960]}
-          sizes="(max-width: 700px) 91vw, min(30vw, 26rem)" format="webp" loading="lazy" />
+      {fundraisingPhotos.map(({ src, alt, caption }) => (
+        <figure>
+          <figcaption>{t(caption)}</figcaption>
+          <Image src={src} alt={t(alt)} widths={[320, 480, 720, 960]}
+            sizes="(max-width: 700px) 91vw, min(30vw, 26rem)" format="webp" loading="lazy" />
+        </figure>
       ))}
     </div>
   </section>
@@ -124,11 +139,29 @@ const fundraisingPhotos = [
     gap: clamp(.55rem, 1.5vw, 1.25rem);
     margin-top: 1.5rem;
   }
-  .fundraising-gallery img { aspect-ratio: 4 / 3; border-radius: .4rem; }
+  .fundraising-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+  }
+  .fundraising figure { margin: 0; min-width: 0; }
+  .fundraising figcaption { font-weight: 650; color: var(--heading); }
+  .fundraising-gallery { grid-template-rows: auto auto; }
+  .fundraising-gallery figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: .55rem;
+  }
+  .fundraising img { border-radius: .4rem; }
+  .fundraising-gallery img { aspect-ratio: 4 / 3; }
+  .bottle-deposit img { margin-top: .55rem; }
+  .fundraising .bottle-deposit p { margin-block: .55rem 0; font-size: .9rem; }
   .sponsor-thanks { margin-top: .65rem; }
 
   @media (max-width: 700px) {
-    .fundraising-gallery { grid-template-columns: 1fr; }
+    .fundraising-intro, .fundraising-gallery { grid-template-columns: 1fr; }
   }
 
   .hero-copy-de h1 {
