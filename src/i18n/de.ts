@@ -1,5 +1,5 @@
 export const german: Readonly<Record<string, string>> = {
-  "Parish summer fete": "Gemeindesommerfest",
+  "Summer fete at Evangelische Kirchengemeinde Düsseldorf-Süd": "Gemeindesommerfest bei der Evangelischen Kirchengemeinde Düsseldorf-Süd",
   "Advent market at Evangelische Kirchengemeinde Düsseldorf-Süd": "Adventsmarkt – Evangelische Kirchengemeinde Düsseldorf-Süd",
   "Buy a Brick fundraiser at Evangelische Kirchengemeinde Düsseldorf-Süd": "Buy-a-Brick-Spendenaktion – Evangelische Kirchengemeinde Düsseldorf-Süd",
   "Fundraising at the I.B.I.S. Summer Fete": "Spendenaktion beim I.B.I.S.-Sommerfest",
