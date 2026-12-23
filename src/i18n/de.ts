@@ -140,7 +140,7 @@ export const german: Readonly<Record<string, string>> = {
   "A solar-powered water supply and a permanent classroom, built with the school community in Chitanda.": "Eine solarbetriebene Wasserversorgung und ein dauerhaftes Klassenzimmer, gemeinsam mit der Schulgemeinschaft in Chitanda geschaffen.",
   "The completed Nazarene classroom block with a blue roof": "Der fertiggestellte Klassenzimmertrakt mit blauem Dach",
   "Combat Cholera Campaign": "Kampagne gegen Cholera",
-  "Chlorine supplies and community outreach to help prevent cholera in Chainda, with support from Evangelische Kirchengemeinde Düsseldorf-Süd.": "Chlorlieferungen und Aufklärungsarbeit zur Choleraprävention in Chainda, mit Unterstützung der Evangelischen Kirchengemeinde Düsseldorf-Süd.",
+  "Chlorine supplies and community outreach to help prevent cholera in Chainda, with support from the Evangelische Kirchengemeinde Düsseldorf-Süd.": "Chlorlieferungen und Aufklärungsarbeit zur Choleraprävention in Chainda, mit Unterstützung der Evangelischen Kirchengemeinde Düsseldorf-Süd.",
   "Cases of bottled chlorine for the cholera prevention campaign at Chainda Health Center": "Kisten mit Chlorflaschen für die Choleraprävention am Chainda Health Center",
   "Handover of bottled chlorine at Chainda Health Center": "Übergabe von Chlorflaschen im Chainda Health Center",
   "Supplies for Chainda Health Center": "Hilfsgüter für das Chainda Health Center",
