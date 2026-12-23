@@ -6,12 +6,21 @@ import NazareneSchoolPhotos from '../../components/NazareneSchoolPhotos.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
 import { projects, type Project } from '../../data/site';
 
-const { t, pageBase } = languageFor(Astro.url.pathname);
+const { lang, t, pageBase } = languageFor(Astro.url.pathname);
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props as { project: Project };
+const campaignVideos = import.meta.glob<string>('../../assets/*/patrick-mpundu.mp4', {
+  eager: true,
+  import: 'default',
+  query: '?url&no-inline',
+});
+const campaignVideo = project.slug === 'combat-cholera-campaign'
+  ? campaignVideos['../../assets/cholera-campaign/patrick-mpundu.mp4']
+  : undefined;
+const videoCaption = lang === 'de' ? 'Patrick Mpundu, Bezirksrat' : 'Mr Patrick Mpundu, ward councillor';
 const isNazarene = project.slug === 'nazarene-community-school';
 const title = t(isNazarene ? 'Building a Better Future at Nazarene' : project.title);
 const summary = t(isNazarene
@@ -30,15 +39,54 @@ const location = t(isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.
     </header>
     {isNazarene ? <NazareneSchoolPhotos /> : project.image && <figure class="story-figure"><ProjectImage image={project.image} eager /></figure>}
     {project.story.length > 0 && (
-      <div class="prose story-body">
-        {project.story.map(({ heading, text }) => (
-          <section>
-            <h2>{t(heading)}</h2>
-            <p>{t(text).split('**').map((part, index) => index % 2 === 0 ? part : <strong>{part}</strong>)}</p>
-          </section>
-        ))}
+      <div class:list={['story-body', { 'story-body-with-video': campaignVideo }]}>
+        <div class="prose">
+          {project.story.map(({ heading, text }) => (
+            <section>
+              <h2>{t(heading)}</h2>
+              <p>{t(text).split('**').map((part, index) => index % 2 === 0 ? part : <strong>{part}</strong>)}</p>
+            </section>
+          ))}
+        </div>
+        {campaignVideo && (
+          <figure class="campaign-video">
+            <video src={campaignVideo} controls playsinline preload="metadata" aria-label={videoCaption}></video>
+            <figcaption>{videoCaption}</figcaption>
+          </figure>
+        )}
       </div>
     )}
     {isNazarene && <NazareneRoadmap />}
   </article>
 </Site>
+
+<style>
+  .story-body-with-video {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .campaign-video {
+    width: 100%;
+    max-width: 24rem;
+    margin: 0;
+  }
+
+  .campaign-video video {
+    display: block;
+    width: 100%;
+    max-height: 34rem;
+    border-radius: .4rem;
+  }
+
+  .campaign-video figcaption {
+    margin-top: .5rem;
+  }
+
+  @media (min-width: 52rem) {
+    .story-body-with-video {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+</style>
