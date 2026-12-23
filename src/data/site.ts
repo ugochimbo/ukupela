@@ -52,7 +52,7 @@ export const projects: Project[] = [
     area: 'Healthcare',
     period: '2024',
     location: 'Chainda Health Center, Lusaka, Zambia',
-    summary: 'Chlorine supplies and community outreach to support cholera prevention in Chainda.',
+    summary: 'Chlorine supplies and community outreach to help prevent cholera in Chainda, with support from Evangelische Kirchengemeinde Düsseldorf-Süd.',
     image: { file: 'combat-cholera-campaign.webp', alt: 'Cases of bottled chlorine for the cholera prevention campaign at Chainda Health Center', width: 604, height: 696 },
     story: [
       { heading: 'Funding the outbreak response', text: 'Ukupela Foundation received €550 in donations from **Evangelische Kirchengemeinde Düsseldorf-Süd** and other kind supporters. The funds helped respond to the outbreak by providing water purification supplies and raising awareness in affected communities to help prevent future outbreaks.' },
