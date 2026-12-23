@@ -31,7 +31,12 @@ const location = t(isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.
     {isNazarene ? <NazareneSchoolPhotos /> : project.image && <figure class="story-figure"><ProjectImage image={project.image} eager /></figure>}
     {project.story.length > 0 && (
       <div class="prose story-body">
-        {project.story.map(({ heading, text }) => <section><h2>{t(heading)}</h2><p>{t(text)}</p></section>)}
+        {project.story.map(({ heading, text }) => (
+          <section>
+            <h2>{t(heading)}</h2>
+            <p>{t(text).split('**').map((part, index) => index % 2 === 0 ? part : <strong>{part}</strong>)}</p>
+          </section>
+        ))}
       </div>
     )}
     {isNazarene && <NazareneRoadmap />}

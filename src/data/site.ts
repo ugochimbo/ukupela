@@ -55,7 +55,7 @@ export const projects: Project[] = [
     summary: 'Chlorine supplies and community outreach to support cholera prevention in Chainda.',
     image: { file: 'combat-cholera-campaign.webp', alt: 'Cases of bottled chlorine for the cholera prevention campaign at Chainda Health Center', width: 604, height: 696 },
     story: [
-      { heading: 'Funding the outbreak response', text: 'Ukupela Foundation received €550 in donations from Evangelische Kirchengemeinde Düsseldorf-Süd and other kind supporters. The funds helped respond to the outbreak by providing water purification supplies and raising awareness in affected communities to help prevent future outbreaks.' },
+      { heading: 'Funding the outbreak response', text: 'Ukupela Foundation received €550 in donations from **Evangelische Kirchengemeinde Düsseldorf-Süd** and other kind supporters. The funds helped respond to the outbreak by providing water purification supplies and raising awareness in affected communities to help prevent future outbreaks.' },
       { heading: 'Supplies for Chainda Health Center', text: 'In March 2024, Ukupela procured 192 cases of chlorine from Trade Kings, each containing twelve 250 ml bottles. Ukupela’s Zambia team delivered the supplies to Chainda Health Center in Lusaka.' },
       { heading: 'Community outreach and prevention', text: 'Clinic staff and volunteers distributed chlorine to residents in Chainda. Health specialists accompanied them and explained how to use it and how treating drinking water helps prevent cholera. The outreach emphasised that cholera prevention starts at home and encouraged households to make water treatment part of their daily routine.' },
     ],
