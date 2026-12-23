@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import chlorineHandover from '../../assets/cholera-campaign/chainda-chlorine-handover.webp';
 import { languageFor } from '../../i18n';
 import Site from '../../layouts/Site.astro';
 import NazareneRoadmap from '../../components/NazareneRoadmap.astro';
@@ -45,12 +47,13 @@ const location = t(isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.
       {isNazarene ? <NazareneSchoolPhotos /> : project.image && (
         <figure class:list={['story-figure', { 'campaign-photos': isCholeraCampaign }]}>
           <ProjectImage image={project.image} eager />
-          {isCholeraCampaign && <ProjectImage image={{
-            file: 'chainda-chlorine-handover.webp',
-            alt: 'Handover of bottled chlorine at Chainda Health Center',
-            width: 958,
-            height: 1280,
-          }} />}
+          {isCholeraCampaign && (
+          <Image
+            src={chlorineHandover}
+            alt={t('Handover of bottled chlorine at Chainda Health Center')}
+            loading="eager"
+          />
+        )}
         </figure>
       )}
     </div>
