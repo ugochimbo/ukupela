@@ -17,7 +17,8 @@ const campaignVideos = import.meta.glob<string>('../../assets/*/patrick-mpundu.m
   import: 'default',
   query: '?url&no-inline',
 });
-const campaignVideo = project.slug === 'combat-cholera-campaign'
+const isCholeraCampaign = project.slug === 'combat-cholera-campaign';
+const campaignVideo = isCholeraCampaign
   ? campaignVideos['../../assets/cholera-campaign/patrick-mpundu.mp4']
   : undefined;
 const videoCaption = lang === 'de' ? 'Patrick Mpundu, Bezirksrat' : 'Mr Patrick Mpundu, ward councillor';
@@ -37,7 +38,17 @@ const location = t(isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.
       <p class="lede">{summary}</p>
       <p class="location">{location}</p>
     </header>
-    {isNazarene ? <NazareneSchoolPhotos /> : project.image && <figure class="story-figure"><ProjectImage image={project.image} eager /></figure>}
+    {isNazarene ? <NazareneSchoolPhotos /> : project.image && (
+      <figure class:list={['story-figure', { 'campaign-photos': isCholeraCampaign }]}>
+        <ProjectImage image={project.image} eager />
+        {isCholeraCampaign && <ProjectImage image={{
+          file: 'chainda-chlorine-handover.webp',
+          alt: 'Handover of bottled chlorine at Chainda Health Center',
+          width: 958,
+          height: 1280,
+        }} />}
+      </figure>
+    )}
     {project.story.length > 0 && (
       <div class:list={['story-body', { 'story-body-with-video': campaignVideo }]}>
         <div class="prose">
@@ -61,6 +72,18 @@ const location = t(isNazarene ? 'Chitanda, Chibombo District, Zambia' : project.
 </Site>
 
 <style>
+  .campaign-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.5rem, 2vw, 1.25rem);
+    max-width: 46rem;
+  }
+
+  .campaign-photos :global(img) {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+
   .story-body-with-video {
     display: grid;
     gap: clamp(1.5rem, 4vw, 4rem);

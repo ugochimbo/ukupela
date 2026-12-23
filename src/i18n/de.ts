@@ -142,6 +142,7 @@ export const german: Readonly<Record<string, string>> = {
   "Combat Cholera Campaign": "Kampagne gegen Cholera",
   "Chlorine supplies and community outreach to help prevent cholera in Chainda, with support from Evangelische Kirchengemeinde Düsseldorf-Süd.": "Chlorlieferungen und Aufklärungsarbeit zur Choleraprävention in Chainda, mit Unterstützung der Evangelischen Kirchengemeinde Düsseldorf-Süd.",
   "Cases of bottled chlorine for the cholera prevention campaign at Chainda Health Center": "Kisten mit Chlorflaschen für die Choleraprävention am Chainda Health Center",
+  "Handover of bottled chlorine at Chainda Health Center": "Übergabe von Chlorflaschen im Chainda Health Center",
   "Supplies for Chainda Health Center": "Hilfsgüter für das Chainda Health Center",
   "In March 2024, Ukupela procured 192 cases of chlorine from Trade Kings, each containing twelve 250 ml bottles. Ukupela’s Zambia team delivered the supplies to Chainda Health Center in Lusaka.": "Im März 2024 beschaffte Ukupela bei Trade Kings 192 Kisten Chlor mit jeweils zwölf Flaschen à 250 ml. Das Ukupela-Team in Sambia lieferte die Hilfsgüter an das Chainda Health Center in Lusaka.",
   "Community outreach and prevention": "Aufklärung und Prävention",
