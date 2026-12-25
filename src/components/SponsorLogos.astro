@@ -10,24 +10,31 @@ import { sponsors } from '../data/site';
 
 const logos = { ibis, artemis, defutech, duesseldorfSued, migrapolis, ivoryTech };
 ---
-<ul class="sponsor-logos soft-teal-panel">
-  {sponsors.map(({ name, url, logo }) => (
-    <li>
-      <a href={url} target="_blank" rel="noopener noreferrer">
-        <Image src={logos[logo]} alt="" loading="lazy" widths={[200, 400]} sizes="(max-width: 700px) 42vw, 11rem" />
-        <span>{name} <span aria-hidden="true">↗</span></span>
-      </a>
-    </li>
-  ))}
-</ul>
+{[sponsors.slice(0, 4), sponsors.slice(4)].map((group) => (
+  <ul class="sponsor-logos soft-teal-panel">
+    {group.map(({ name, url, logo }) => (
+      <li>
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          <Image src={logos[logo]} alt="" loading="lazy" widths={[200, 400]} sizes="(max-width: 700px) 42vw, 11rem" />
+          <span>{name} <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+))}
 
 <style>
   .sponsor-logos {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.25rem clamp(.8rem, 3vw, 2rem);
     margin: 1.5rem 0 0;
     list-style: none;
+  }
+
+  .sponsor-logos + .sponsor-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1rem;
   }
 
   a {
