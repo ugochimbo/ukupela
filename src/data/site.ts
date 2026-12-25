@@ -21,6 +21,7 @@ export const sponsors = [
   { name: 'I.B.I.S. – Independent Bonn International School', url: 'https://ibis-school.com/', logo: 'ibis' as const },
   { name: 'Artemis Franchise GmbH', url: 'https://www.artemis-franchise.com/', logo: 'artemis' as const },
   { name: 'DeFuTech', url: 'https://defutech.de/', logo: 'defutech' as const },
+  { name: 'Evangelische Kirchengemeinde Düsseldorf-Süd', url: 'https://www.evangelisch-in-duesseldorf-sued.de/', logo: 'duesseldorfSued' as const },
   { name: 'MIGRApolis', url: 'https://migrapolis.de/', logo: 'migrapolis' as const },
   { name: 'Ivory Tech', url: 'https://ivorytechgroup.com/', logo: 'ivoryTech' as const },
 ];

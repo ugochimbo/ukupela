@@ -3,11 +3,12 @@ import { Image } from 'astro:assets';
 import ibis from '../assets/sponsors/ibis-school.png';
 import artemis from '../assets/sponsors/artemis-franchise.png';
 import defutech from '../assets/sponsors/defutech.png';
+import duesseldorfSued from '../assets/sponsors/duesseldorf-sued.webp';
 import migrapolis from '../assets/sponsors/migrapolis.jpg';
 import ivoryTech from '../assets/sponsors/ivory-tech.svg';
 import { sponsors } from '../data/site';
 
-const logos = { ibis, artemis, defutech, migrapolis, ivoryTech };
+const logos = { ibis, artemis, defutech, duesseldorfSued, migrapolis, ivoryTech };
 ---
 <ul class="sponsor-logos soft-teal-panel">
   {sponsors.map(({ name, url, logo }) => (
@@ -23,7 +24,7 @@ const logos = { ibis, artemis, defutech, migrapolis, ivoryTech };
 <style>
   .sponsor-logos {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1.25rem clamp(.8rem, 3vw, 2rem);
     margin: 1.5rem 0 0;
     list-style: none;
