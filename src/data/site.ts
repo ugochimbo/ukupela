@@ -18,6 +18,7 @@ export const navigation = [
 ];
 
 export const sponsors = [
+  { name: 'I.B.I.S. – Independent Bonn International School', url: 'https://ibis-school.com/', logo: 'ibis' as const },
   { name: 'Artemis Franchise GmbH', url: 'https://www.artemis-franchise.com/', logo: 'artemis' as const },
   { name: 'DeFuTech', url: 'https://defutech.de/', logo: 'defutech' as const },
   { name: 'MIGRApolis', url: 'https://migrapolis.de/', logo: 'migrapolis' as const },
